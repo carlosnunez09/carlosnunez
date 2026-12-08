@@ -1,7 +1,9 @@
-# Local Netlify folder
-.netlify
-.tools/
+# Hugo build output (Cloudflare Pages builds it from source)
+public/
 resources/
-.wrangler/
+.hugo_build.lock
 
+# Local tools, caches and builds
+.tools/
+.wrangler/
 node_modules/

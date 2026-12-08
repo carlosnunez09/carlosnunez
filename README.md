@@ -1,10 +1,5 @@
 # carlosnunez
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/0260ba34-1e64-4a92-be35-ffa878b5b7b9/deploy-status)](https://app.netlify.com/sites/carlosn/deploys)
-
-
-
-
 Personal portfolio and blog at https://andmecarlos.com/, built with Hugo and PaperMod.
 
 ## Local development
@@ -15,8 +10,7 @@ On Windows, from PowerShell in the repository root:
 powershell -ExecutionPolicy Bypass -File scripts/hugo.ps1 dev
 ```
 
-This installs or uses the pinned Hugo in `.tools/hugo/hugo.exe`. The old
-`hugo.exe` in the repository root is version 0.119.0; do not use it for this site.
+Run `npm install` first. This installs or uses the pinned Hugo in `.tools/hugo/hugo.exe`.
 Use `build` instead of `dev` to generate `.tools/build`.
 
 On macOS or Linux, with `make`, `curl`, and `tar` installed:
@@ -28,10 +22,9 @@ make dev
 ```
 
 Open http://localhost:1313. Stop the server with Ctrl+C.
-Setup installs the Hugo version pinned in `netlify.toml` into `.tools/hugo`.
+Setup installs the Hugo version pinned in `.hugo-version` into `.tools/hugo`.
 The PaperMod theme is included in this repository; no submodule setup is needed.
-Node.js is required to install the ASCII background dependency. Installation also applies the local fish-spacing and koi-marking adjustments to the pinned Asciify version; review `scripts/patch-asciify-ocean.cjs` when upgrading it. Netlify CLI is not required for local development.
-
+Node.js is required to install the ASCII background dependency. Installation also applies the local fish-spacing and koi-marking adjustments to the pinned Asciify version; review `scripts/patch-asciify-ocean.cjs` when upgrading it. 
 ### Compare with production
 
 Development mode includes drafts. To preview with production settings and no drafts:
@@ -61,8 +54,8 @@ For direct uploads, check which generated directory was uploaded.
 make build
 ```
 
-Local output goes to `.tools/build`, keeping the checked-in `public/` files intact.
-Netlify builds with the same Hugo version and publishes to `public/`.
+Local output goes to `.tools/build`. Cloudflare Pages builds the site from source
+and publishes to `public/`, which is ignored by git.
 Edit site settings in `hugo.yml` and posts in `content/Posts/`.
 
 ## Cloudflare Pages
@@ -76,9 +69,11 @@ In the Pages project's build settings, use:
 | Build output directory | `public` |
 | Root directory | Leave blank (repository root) |
 
-Set the environment variable `HUGO_VERSION` to `0.147.7` for both production
-and preview builds. This is the version verified locally. Cloudflare's Hugo
-version must be configured separately from `netlify.toml`.
+Set the environment variable `HUGO_VERSION` to the version in `.hugo-version`
+(currently `0.147.7`) for both production and preview builds. Cloudflare does
+not read `.hugo-version`, so update the dashboard whenever you change it.
+Node comes from `.nvmrc`; Pages runs `npm install` automatically, which applies
+the Asciify patch.
 
 The local `make build` command writes to `.tools/build`; use the command above
 when Pages is configured to publish `public`.
@@ -94,6 +89,5 @@ npx wrangler pages deploy .tools/build --project-name YOUR_PAGES_PROJECT
 ```
 
 Replace `YOUR_PAGES_PROJECT` with your existing Cloudflare Pages project name.
-Upload the fresh `.tools/build` output, rather than the checked-in `public`
-directory, which contains old development URLs. Check authentication with
+Upload the fresh `.tools/build` output. Check authentication with
 `npx wrangler whoami`.

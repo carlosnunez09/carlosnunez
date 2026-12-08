@@ -6,11 +6,10 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 Push-Location $projectRoot
 try {
-    $config = Get-Content 'netlify.toml' -Raw
-    if ($config -notmatch 'HUGO_VERSION\s*=\s*"([^"]+)"') {
-        throw 'HUGO_VERSION is missing from netlify.toml.'
+    $version = (Get-Content '.hugo-version' -Raw).Trim()
+    if (-not $version) {
+        throw '.hugo-version is empty.'
     }
-    $version = $Matches[1]
     $hugo = Join-Path $projectRoot '.tools/hugo/hugo.exe'
     $installed = if (Test-Path $hugo) { & $hugo version } else { '' }
     if ($installed -notmatch ('\bv' + [regex]::Escape($version) + '[-\s]')) {

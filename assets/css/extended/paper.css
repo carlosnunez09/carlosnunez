@@ -1,0 +1,132 @@
+/* Full text of the NodeStrike paper in the NodeStrike Execution post. */
+
+/* Diagrams exported from the paper PDF as transparent SVGs (black on transparent). */
+.post-content .paper-diagram { margin: 28px 0 8px; }
+.post-content .paper-diagram a { display: block; box-shadow: none; }
+.post-content .paper-diagram img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  background: transparent;
+}
+/* Dark theme: invert the light drawings, then rotate hues back so colours keep their hue. */
+body.dark .paper-diagram img { filter: invert(1) hue-rotate(180deg) brightness(0.9); }
+
+/* Figure captions: the italic paragraph right after a diagram. */
+.post-content .paper-diagram + p {
+  margin-top: 6px;
+  font-size: 0.9em;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+.post-content .paper-diagram + p em { font-style: normal; }
+
+/* Tables: caption above, horizontal scrolling on narrow screens. */
+.post-content .paper-table-figure { margin: 28px 0; }
+.post-content .paper-table-figure figcaption,
+.editorial-post .post-content figure.paper-table-figure > figcaption {
+  margin: 0 0 8px;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--secondary);
+  text-align: left;
+}
+.post-content .paper-table-label { font-weight: 600; color: var(--primary); }
+.post-content .paper-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.post-content .paper-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: 0.85em;
+  border-collapse: collapse;
+}
+.post-content .paper-table th,
+.post-content .paper-table td {
+  padding: 5px 8px;
+  vertical-align: top;
+  min-width: 4.5em;
+  border-bottom: 1px solid var(--border);
+}
+.post-content .paper-table thead th { border-bottom: 2px solid var(--secondary); white-space: nowrap; }
+.post-content .paper-table tbody + tbody tr:first-child td { border-top: 2px solid var(--border); }
+.post-content .paper-table-note {
+  margin: 8px 0 0;
+  font-size: 0.8em;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+/* Empty anchors that let "Fig. N" links land on charts and the code listing. */
+.post-content .paper-anchor { scroll-margin-top: 16px; }
+
+/* Reference list, numbered like the paper: [1], [2], ... */
+.post-content ol.paper-refs { list-style: none; padding-left: 0; margin-left: 0; }
+.post-content ol.paper-refs li {
+  position: relative;
+  padding-left: 3em;
+  margin-bottom: 8px;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.post-content .paper-ref-num { position: absolute; left: 0; }
+
+/* Figs. 5 and 6 redraw the game's own dark board: keep their colours and give them a light panel instead. */
+body.dark .paper-diagram-photo img {
+  filter: none;
+  background: #f2f2f2;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+/* Keep numbers such as "29 (26–31)" on one line; the table scrolls instead. */
+.post-content .paper-table td[style*="right"] { white-space: nowrap; }
+
+/* Interactive redraws of the paper's data figures (shortcode "paperchart", drawn by assets/js/paperchart.js). */
+.post-content .paperchart { width: 100%; margin: 28px 0 8px; padding: 0; }
+.post-content .paperchart-heading {
+  margin: 0 0 4px;
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--primary);
+}
+.paperchart-plot { width: 100%; height: 420px; }
+.paperchart-growth .paperchart-plot { height: 360px; }
+.paperchart-clientcpu .paperchart-plot { height: 400px; }
+.paperchart-ladder .paperchart-plot,
+.paperchart-hold300 .paperchart-plot { height: 940px; }
+.paperchart-holdall .paperchart-plot { height: 1000px; }
+.paperchart-runs .paperchart-plot { height: 430px; }
+.post-content .paperchart-fallback {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 0.9em;
+  color: var(--secondary);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+.paperchart [hidden] { display: none !important; }
+/* The caption paragraph that follows each chart. */
+.post-content .paperchart + p { margin-top: 6px; font-size: 0.9em; line-height: 1.6; color: var(--secondary); }
+.post-content .paperchart + p em { font-style: normal; }
+/* Narrow screens: multi-panel figures are stacked in one column (see NARROW in paperchart.js). */
+@media (max-width: 639px) {
+  .paperchart-growth .paperchart-plot { height: 320px; }
+  .paperchart-clientcpu .paperchart-plot { height: 380px; }
+  .paperchart-ladder .paperchart-plot,
+  .paperchart-hold300 .paperchart-plot { height: 1900px; }
+  .paperchart-holdall .paperchart-plot { height: 2300px; }
+  .paperchart-runs .paperchart-plot { height: 760px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paperchart * { transition: none !important; animation: none !important; }
+}
+.post-content .paperchart-note { margin: 0; font-size: 0.8em; line-height: 1.5; text-align: center; color: var(--secondary); }
