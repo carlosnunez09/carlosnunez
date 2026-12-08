@@ -332,3 +332,39 @@ body:not(.dark) .post-content .hljs-number, body:not(.dark) .post-content .hljs-
 body:not(.dark) .post-content .hljs-title, body:not(.dark) .post-content .hljs-section { color: #1f5fbf; }
 body:not(.dark) .post-content .hljs-attribute { color: #b45309; }
 body:not(.dark) .post-content .hljs-variable, body:not(.dark) .post-content .hljs-name, body:not(.dark) .post-content .hljs-tag, body:not(.dark) .post-content .hljs-regexp, body:not(.dark) .post-content .hljs-deletion { color: #c4262e; }
+
+/* ---- Calmer pass: quieter headings, no mono labels, text fills the column, margins kept ---- */
+:root {
+  --post-toc-width: 220px;
+  --post-gap: 48px;
+  --post-col: 1040px;
+  --measure: none;
+}
+.main:has(.editorial-post),
+.main:has(.posts-index),
+body:has(.editorial-post) .nav,
+body:has(.posts-index) .nav { max-width: min(calc(var(--post-shell) + var(--gap) * 2), 100%); }
+.main:has(.editorial-post) { padding-inline: clamp(20px, 4vw, 48px); }
+.editorial-post .post-header { margin: 32px 0 28px; }
+.editorial-post .post-title,
+.posts-index__header h1 { max-width: none; font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.02em; }
+.editorial-post .breadcrumbs,
+.editorial-post__meta,
+.posts-index__header .breadcrumbs,
+.post-row__date,
+.post-row__reading-time { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; font-size: 13px; }
+.editorial-post .post-description { max-width: none; font-size: 17px; }
+.editorial-post .post-content { font-size: 16.5px; line-height: 1.7; }
+.editorial-post .post-content h2 { font-size: 24px; margin-top: 40px; padding-top: 0; border-top: 0; }
+.editorial-post .post-content h3 { font-size: 19px; margin-top: 30px; }
+.editorial-post .post-content h4 { font-size: 16.5px; }
+.editorial-post .post-content > :where(p, ul, ol, dl, blockquote, h2, h3, h4, h5, h6, hr, details) { max-width: none; }
+.editorial-post .post-content blockquote { background: transparent; border-radius: 0; border-left-width: 2px; }
+.read-progress { display: none; }
+@media (min-width: 1100px) {
+  .post-toc { margin-top: 32px; }
+  .post-toc .post-toc__details > summary { display: none !important; }
+  .post-toc nav a[aria-current="true"] { background: none; font-weight: 500; }
+  .post-toc nav a[aria-current="true"]::before { display: none; }
+  .post-toc nav a:hover { background: none; }
+}
