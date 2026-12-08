@@ -12,6 +12,8 @@ searchHidden: false
 disableShare: true
 mermaid: true
 ---
+> **Update (December 2026):** The final results are in. See [NodeStrike Results](/posts/nodestrikeresults/) or download the [full paper](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf). The numbers below come from early runs and were replaced by the final 8-run benchmark.
+
 In this post I'll walk through how NodeStrike uses a custom UDP implementation to power online multiplayer in Godot—and why that matters.
 
 ## Implementations Using ENet
@@ -180,6 +182,8 @@ Before running the large tests, critical issues were found and fixed:
 - **C++ ping measurement** — the server was reporting 0 ms latency because no round-trip timing existed. Added a ping/pong packet system for accurate latency under load.
 
 ### Phase 4 — 300-Client Results
+
+> These early results were superseded. In the final runs neither server dropped a client up to 300, ENet's ping stayed at about 40 ms or less, and the real difference was missed snapshots above about 160 clients. See [NodeStrike Results](/posts/nodestrikeresults/).
 
 | Backend | Result |
 |:---|:---|
