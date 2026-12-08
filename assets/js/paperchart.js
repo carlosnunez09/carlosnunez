@@ -21,7 +21,7 @@
     const dark = document.documentElement.classList.contains('dark') || document.body.classList.contains('dark');
     // Light mode uses the paper's own colours (cppc 31,73,125; enetc 176,84,20; blue!70!black for Fig. 15; gray!25 grid).
     return dark
-      ? { dark, text: '#ddd', grid: '#ffffff20', axis: '#ffffff66', background: '#1d1e20', blue: '#6aafff', orange: '#ffb16b', pure: '#8ab8ff', blueBand: 'rgba(106,175,255,0.22)', orangeBand: 'rgba(255,177,107,0.22)', ref: '#9a9a9a' }
+      ? { dark, text: '#ddd', grid: '#ffffff20', axis: '#ffffff66', background: '#161616', blue: '#6aafff', orange: '#ffb16b', pure: '#8ab8ff', blueBand: 'rgba(106,175,255,0.22)', orangeBand: 'rgba(255,177,107,0.22)', ref: '#9a9a9a' }
       : { dark, text: '#000', grid: '#dfdfdf', axis: '#000', background: '#fff', blue: '#1f497d', orange: '#b05414', pure: '#0000b2', blueBand: 'rgba(31,73,125,0.22)', orangeBand: 'rgba(176,84,20,0.22)', ref: '#808080' };
   }
 
@@ -193,7 +193,7 @@
         ],
         layout: {
           hovermode: 'x unified', margin: { l: 58, r: 16, t: 14, b: 50 },
-          legend: { x: 0.02, y: 0.98, xanchor: 'left', yanchor: 'top', bgcolor: p.dark ? 'rgba(29,30,32,0.9)' : '#fff', bordercolor: p.axis, borderwidth: 1, itemwidth: 30, tracegroupgap: 0, font: { family: SERIF, color: p.text, size: f.tick } },
+          legend: { x: 0.02, y: 0.98, xanchor: 'left', yanchor: 'top', bgcolor: p.dark ? 'rgba(22,22,22,0.9)' : '#fff', bordercolor: p.axis, borderwidth: 1, itemwidth: 30, tracegroupgap: 0, font: { family: SERIF, color: p.text, size: f.tick } },
           xaxis: axisStyle(p, f, { title: { text: 'clients', standoff: 6, font: { family: SERIF, size: f.label, color: p.text } }, range: [0, 300], autorange: false, tickvals: range(0, 300, 50), unifiedhovertitle: { text: '%{x} clients' } }),
           yaxis: axisStyle(p, f, { title: { text: 'CPU (%)', standoff: 6, font: { family: SERIF, size: f.label, color: p.text } }, range: [0, 100], autorange: false, tickvals: range(0, 100, 20) })
         }

@@ -1,22 +1,44 @@
-/* Keep PaperMod's layout and neutral palette; refine the profile and controls. */
+/* Keep PaperMod's layout and neutral palette; refine the profile and controls.
+   Light and dark palettes are warm-neutral greys only (no accent hue). Text pairs were checked for WCAG AA. */
 :root {
-    --profile-accent: #6c6c6c;
-    --ui-border: rgba(30, 30, 30, 0.13);
-    --ui-hover: rgba(30, 30, 30, 0.05);
-    --profile-button-border: #949494;
+    --theme: #ffffff;
+    --entry: #ffffff;
+    --primary: #1a1a1a;
+    --secondary: #5f6368;
+    --tertiary: #e4e4e7;
+    --content: #2e2e30;
+    --code-bg: #f6f6f7;
+    --hljs-bg: #f6f6f7;
+    --border: rgba(0, 0, 0, 0.10);
+    --profile-accent: #5f6368;
+    --ui-border: rgba(0, 0, 0, 0.14);
+    --ui-hover: rgba(0, 0, 0, 0.055);
+    --profile-button-border: #8f9094;
     --input-placeholder: #6c6c6c;
 }
 
 .dark {
+    --theme: #161616;
+    --entry: #1f1f1f;
+    --primary: #ece9e6;
+    --secondary: #a3a3a3;
+    --tertiary: #3a3a3a;
+    --content: #d8d5d1;
+    --code-bg: #1f1f1f;
+    --hljs-bg: #1c1c1c;
+    --border: rgba(255, 255, 255, 0.10);
     --profile-accent: #b5b5b5;
-    --ui-border: rgba(218, 218, 219, 0.15);
-    --ui-hover: rgba(218, 218, 219, 0.06);
-    --profile-button-border: #808184;
-    --input-placeholder: #aaabad;
+    --ui-border: rgba(255, 255, 255, 0.15);
+    --ui-hover: rgba(255, 255, 255, 0.07);
+    --profile-button-border: #6e6e70;
+    --input-placeholder: #a3a3a3;
 }
 
+/* PaperMod greys the list pages in light mode; keep them on the page colour like the articles. */
+.list, .dark.list { background: var(--theme); }
+
 /* Only reserve a scrollbar when the page actually needs one. */
-html { overflow-y: auto; }
+html { overflow-y: auto; overflow-x: clip; }
 
 body { isolation: isolate; }
 
@@ -40,7 +62,7 @@ body { isolation: isolate; }
 }
 
 .logo a {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 17px;
     font-weight: 500;
     letter-spacing: -0.6px;
@@ -61,7 +83,7 @@ button#theme-toggle {
 }
 
 #menu a {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     color: var(--secondary);
     transition: color 160ms ease;
@@ -265,7 +287,7 @@ body:has(.profile) .main {
 .contact-form textarea:focus {
     outline: none;
     border-color: var(--secondary);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px var(--ui-hover);
 }
 
 .contact-form input::placeholder,
