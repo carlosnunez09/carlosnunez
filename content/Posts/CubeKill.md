@@ -33,6 +33,22 @@ disableShare: true
   </div>
 </div>
 
+<section class="game-demo" aria-label="CubeKill offline demo">
+  <h2 class="game-demo__title">Try it here: offline demo</h2>
+  <p class="game-demo__note">
+    This is an offline simulation of CubeKill running right in this page, against a bot opponent.
+    The real game needs two players, so grab a friend and use the link above for live multiplayer.
+  </p>
+  <div class="game-demo__frame">
+    <iframe src="/games/cubekill/" title="CubeKill offline demo against a bot" loading="lazy" allow="fullscreen"></iframe>
+  </div>
+  <p class="game-demo__help">
+    Click play, pick any color, then <strong>host</strong> or <strong>join</strong>.
+    Arrow keys move, the mouse aims, click to shoot.
+    <a href="/games/cubekill/" target="_blank" rel="noopener">Open full screen</a>
+  </p>
+</section>
+
 <style>
   .game-callout{
     border: 1px solid rgba(255,255,255,.12);
@@ -93,6 +109,28 @@ disableShare: true
   }
   .game-callout__link:hover{
     opacity: 1;
+  }
+  .game-demo{ margin: 24px 0; }
+  .game-demo__title{ margin: 0 0 6px; font-size: 20px; }
+  .game-demo__note, .game-demo__help{ opacity: .85; line-height: 1.45; margin: 6px 0; }
+  .game-demo__frame{
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 320px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #dcdcdc;
+  }
+  .game-demo__frame iframe{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
   }
 </style>
 {{< /rawhtml >}}
