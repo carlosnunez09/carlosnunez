@@ -10,6 +10,10 @@
   {{- $paperchart := resources.Get "js/paperchart.js" | minify | fingerprint -}}
   <script defer src="{{ $paperchart.RelPermalink }}" integrity="{{ $paperchart.Data.Integrity }}"></script>
 {{- end -}}
+{{- if .HasShortcode "nodestrike-sim" -}}
+  {{- $nssim := resources.Get "js/nodestrike-sim.js" | minify | fingerprint -}}
+  <script defer src="{{ $nssim.RelPermalink }}" integrity="{{ $nssim.Data.Integrity }}"></script>
+{{- end -}}
 {{- if .IsHome -}}
     {{- partial "ascii-background.html" . -}}
 {{- end -}}

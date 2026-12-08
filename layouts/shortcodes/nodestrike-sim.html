@@ -1,0 +1,90 @@
+{{- /* Interactive NodeStrike workload simulator. Usage: {{< nodestrike-sim >}}. Drawn by assets/js/nodestrike-sim.js from static/data/nodestrike/ladder.json. */ -}}
+<figure class="nssim" data-base="{{ "data/nodestrike/" | relURL }}" aria-labelledby="nssim-title">
+  <p class="nssim-title" id="nssim-title">NodeStrike simulator</p>
+  <noscript><p class="nssim-fallback">This simulator needs JavaScript. It animates the 20 × 20 NodeStrike grid with up to 300 bots, one server tick every 50 ms (read, update table, build snapshot, send, wait) and a snapshot of 16 + 12N bytes sent to every client each tick, and shows ping, gaps, CPU and tick rate from the paper's measured Test 1 ladder. The charts and tables in the paper below show the same measurements.</p></noscript>
+  <p class="nssim-error" hidden>The simulator could not load its measured data. The charts in the paper below show the same measurements.</p>
+  <div class="nssim-app" hidden>
+    <div class="nssim-controls">
+      <fieldset class="nssim-group nssim-servers">
+        <legend>Server</legend>
+        <label class="nssim-seg nssim-seg-cpp"><input type="radio" name="nssim-server" value="cpp" checked><span><i class="nssim-swatch" aria-hidden="true"></i>C++ UDP server</span></label>
+        <label class="nssim-seg nssim-seg-enet"><input type="radio" name="nssim-server" value="enet"><span><i class="nssim-swatch" aria-hidden="true"></i>Godot ENet server</span></label>
+      </fieldset>
+      <div class="nssim-group nssim-clients">
+        <label for="nssim-slider">Clients</label>
+        <input type="range" id="nssim-slider" min="1" max="300" step="1" value="100">
+        <input type="number" id="nssim-number" min="1" max="300" step="1" value="100" inputmode="numeric" aria-label="Number of clients">
+      </div>
+      <fieldset class="nssim-group nssim-presets">
+        <legend>Hold targets</legend>
+        <button type="button" data-preset="180" aria-label="Set 180 clients">180</button>
+        <button type="button" data-preset="260" aria-label="Set 260 clients">260</button>
+        <button type="button" data-preset="270" aria-label="Set 270 clients">270</button>
+        <button type="button" data-preset="300" aria-label="Set 300 clients">300</button>
+      </fieldset>
+      <div class="nssim-group nssim-run">
+        <button type="button" class="nssim-play" aria-pressed="true">Pause</button>
+        <button type="button" class="nssim-step" title="Advance one 50 ms tick" hidden>Step tick</button>
+        <fieldset class="nssim-speed">
+          <legend>Speed</legend>
+          <label class="nssim-seg"><input type="radio" name="nssim-speed" value="1" checked><span>1×</span></label>
+          <label class="nssim-seg"><input type="radio" name="nssim-speed" value="0.25"><span>¼×</span></label>
+        </fieldset>
+        <button type="button" class="nssim-ladder">Run ladder</button>
+        <button type="button" class="nssim-reset">Reset</button>
+      </div>
+    </div>
+    <p class="nssim-status" role="status" aria-live="polite"></p>
+
+    <div class="nssim-stage">
+      <div class="nssim-gridbox">
+        <p class="nssim-cap">The 20 × 20 grid: every bot moves one tile per tick</p>
+        <canvas class="nssim-grid" role="img" aria-label="The 20 by 20 NodeStrike grid with the bots as small dots; tiles are shaded by how many bots stand on them."></canvas>
+        <p class="nssim-hover" aria-hidden="true">Hover or tap a tile to highlight its bots.</p>
+      </div>
+      <div class="nssim-side">
+        <p class="nssim-cap">Snapshot fan-out: 24 of the clients, one snapshot each per tick</p>
+        <canvas class="nssim-fan" role="img" aria-label="The server at the top sends a snapshot packet to each of 24 sample clients along the bottom every tick. A red cross marks a dropped packet."></canvas>
+        <p class="nssim-fanstat" aria-hidden="true"></p>
+        <p class="nssim-cap">Server tick: 50 ms split into five steps</p>
+        <canvas class="nssim-strip" role="img" aria-label="Bar showing how one 50 millisecond server tick is split into read, update table, build snapshot, send and wait."></canvas>
+        <ul class="nssim-steps" aria-label="Tick steps"></ul>
+        <p class="nssim-tickfacts"></p>
+      </div>
+    </div>
+
+    <dl class="nssim-readouts" aria-label="Live readouts">
+      <div class="nssim-tile"><dt>Clients</dt><dd data-r="clients"></dd></div>
+      <div class="nssim-tile"><dt>Snapshot</dt><dd data-r="bytes"></dd><span class="nssim-unit">bytes (16 + 12N)</span></div>
+      <div class="nssim-tile"><dt>Datagrams</dt><dd data-r="dgrams"></dd><span class="nssim-unit">per snapshot (≤ 1,200 B)</span></div>
+      <div class="nssim-tile"><dt>Data sent</dt><dd data-r="mb"></dd><span class="nssim-unit">MB per second</span></div>
+      <div class="nssim-tile nssim-measured"><dt>Ping</dt><dd data-r="ping"></dd><span class="nssim-unit">ms</span></div>
+      <div class="nssim-tile nssim-measured"><dt>Gaps</dt><dd data-r="gaps"></dd><span class="nssim-unit">per 10 s, all clients</span></div>
+      <div class="nssim-tile nssim-measured"><dt>Snapshots</dt><dd data-r="recv"></dd><span class="nssim-unit">per second per client</span></div>
+      <div class="nssim-tile nssim-measured"><dt>Server CPU</dt><dd data-r="scpu"></dd><span class="nssim-unit">% of one VM</span></div>
+      <div class="nssim-tile nssim-measured"><dt>Client VM CPU</dt><dd data-r="ccpu"></dd><span class="nssim-unit">% (mean)</span></div>
+      <div class="nssim-tile nssim-measured nssim-tickrate"><dt>Tick rate</dt><dd data-r="tick"></dd><span class="nssim-unit">Hz</span>
+        <span class="nssim-meter" aria-hidden="true"><i class="nssim-meter-mark"></i><i class="nssim-meter-now"></i></span>
+        <span class="nssim-meter-label" aria-hidden="true">18 Hz threshold</span></div>
+    </dl>
+
+    <p class="nssim-legend" aria-hidden="true"><span class="nssim-key nssim-key-cpp"><i></i>C++ server</span><span class="nssim-key nssim-key-enet"><i></i>ENet server</span><span class="nssim-key-note">Faint: measured mean of 8 runs. Bold: ladder progress.</span></p>
+    <div class="nssim-charts">
+      <canvas class="nssim-chart nssim-chart-ping" role="img" aria-label="Line chart of mean ping in milliseconds against clients, 10 to 299, for both servers. ENet is slightly lower than C++ throughout."></canvas>
+      <canvas class="nssim-chart nssim-chart-gaps" role="img" aria-label="Line chart of mean snapshot gaps per 10 seconds against clients, 10 to 299. C++ stays at zero; ENet starts to rise above about 160 clients and reaches about 145 at 299."></canvas>
+    </div>
+
+    <p class="nssim-note">Positions and packets are illustrative; ping, gaps, CPU and tick rate are interpolated from the paper's 8-run ladder measurements (Test 1) for the selected server and client count.</p>
+    <details class="nssim-how">
+      <summary>How this works</summary>
+      <ul>
+        <li><strong>Workload.</strong> Each bot moves one tile toward a random goal tile every 50 ms tick (20 Hz) and picks a new goal on arrival, as in the paper. Several bots can share a tile.</li>
+        <li><strong>Snapshot.</strong> Every tick the server sends every client a snapshot of 16 + 12N bytes, split into datagrams of at most 1,200 bytes. Data per second is 20 · N · (16 + 12N) / 10<sup>6</sup> MB.</li>
+        <li><strong>Tick strip.</strong> Step lengths are illustrative: they grow with N (send fastest, because there are N snapshots of N rows each) and the wait shrinks, but they are not measurements.</li>
+        <li><strong>Measured numbers.</strong> Ping, gaps per 10 s, snapshots per second, server and client CPU and tick rate are looked up in the Test 1 ladder data for the chosen server and N (linear interpolation of the mean; N above 299 uses 299). Each refresh draws a value between the lowest and highest of the 8 runs, so the numbers wobble like real runs do.</li>
+        <li><strong>Packet loss.</strong> The red crosses use the measured gap rate: gaps per 10 s divided by N × 200 expected snapshots is the chance that one snapshot is lost. A gap is a missing sequence number, counted per client when the next snapshot arrives.</li>
+        <li><strong>Run ladder.</strong> Ramps clients from 10 to 299, one every 40 ms of real time at 1× (the real test held each count for 10 s).</li>
+      </ul>
+    </details>
+  </div>
+</figure>

@@ -226,7 +226,7 @@ for (auto it = players.begin(); it != players.end(); ) {
 
 ### Testing Harness
 
-> **Note:** The benchmark now runs on Google Cloud Platform (GCP) using VM fleets rather than Docker Compose—see the Execution post for details.
+> **Note:** The benchmark now runs on Google Cloud Platform (GCP) using VM fleets rather than Docker Compose—see the [benchmark post](/posts/nodestrikeexecution/) for details.
 
 The original design used Docker Compose to scale headless Godot client containers:
 
@@ -284,7 +284,7 @@ The implementation and testing schedule spans Summer through Fall 2026:
 - **PR 1:** Godot ENet headless server operational with RPCs and state synchronization.
 - **PR 2:** Custom C++ UDP server prototype with binary protocol, client registry, and tick broadcast.
 - **PR 3:** NodeStrike demo game complete; shared client connecting seamlessly to both backends.
-- **PR 4:** Benchmark suite execution on GCP; data collection and granular ramp testing. *(Done — see the [Execution post](/posts/nodestrikeexecution/))*
+- **PR 4:** Benchmark suite execution on GCP; data collection and granular ramp testing. *(Done — see the [benchmark post](/posts/nodestrikeexecution/))*
 - **PR 5:** Statistical analysis, final paper, poster presentation, and open-source benchmark release. *(Paper done — see the [final results](/posts/nodestrikeexecution/#final-results))*
 
 

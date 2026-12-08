@@ -1,7 +1,7 @@
 ---
-title: "NodeStrike Execution"
+title: "Custom UDP Server vs. Godot ENet: A Cloud Benchmark of Multiplayer Server Capacity"
 date: 2026-10-04
-description: "How a custom UDP server compares with Godot ENet in a 300-client NodeStrike benchmark, with the final paper and results."
+description: "A cloud benchmark of a custom C++ UDP server and Godot's ENet server with up to 300 bot clients, comparing ping, snapshot gaps, CPU and tick rate."
 showToc: true
 TocOpen: false
 draft: false
@@ -13,7 +13,7 @@ disableShare: true
 mermaid: true
 math: true
 ---
-> **Update (December 2026):** The final paper is done. Its full text is in [Final Results](#final-results), or you can download the [PDF](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf).
+> **Update (December 2026):** The final paper is done. Jump to the [Simulator](#nodestrike-simulator), read the full text in [Final Results](#final-results), or download the [PDF](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf).
 
 In this post I'll walk through how NodeStrike uses a custom UDP implementation to power online multiplayer in Godot—and why that matters.
 
@@ -202,6 +202,12 @@ python ".\southfire server\discpatch.py" `
 By default this tests both ENet and C++ from 1 up to 300 clients, holding each count for 10 seconds and repeating 3 times. Reports are saved automatically to `bench_results_gcp/`.
 
 ---
+
+## NodeStrike Simulator
+
+NodeStrike is the small grid game behind the benchmark: every client is a bot that moves one tile per 20 Hz tick and reports its position, and the server answers each client with a snapshot of all players. Drag the client count past about 160 with the ENet server and watch gaps appear, while the C++ server stays clean; ping is slightly lower on ENet. Ping, gaps, CPU and tick rate come from the paper's measurements.
+
+{{< nodestrike-sim >}}
 
 ## Final Results
 
