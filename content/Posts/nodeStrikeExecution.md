@@ -12,7 +12,7 @@ searchHidden: false
 disableShare: true
 mermaid: true
 ---
-> **Update (December 2026):** The final paper is done. Jump to [Final Results](#final-results) or download the [full paper](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf). The Phase 4 numbers and the expedited graphs come from early runs and were replaced by the final 8-run benchmark.
+> **Update (December 2026):** The final paper is done. Jump to [Final Results](#final-results) or download the [full paper](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf).
 
 In this post I'll walk through how NodeStrike uses a custom UDP implementation to power online multiplayer in Godot—and why that matters.
 
@@ -181,14 +181,9 @@ Before running the large tests, critical issues were found and fixed:
 - **Godot ENet payload size** — ENet was sending full Dictionary snapshots. Switched to a packed `PackedByteArray` binary format, dramatically cutting CPU load.
 - **C++ ping measurement** — the server was reporting 0 ms latency because no round-trip timing existed. Added a ping/pong packet system for accurate latency under load.
 
-### Phase 4 — 300-Client Results
+### Phase 4 — Final Benchmark
 
-> These early results were superseded. In the final runs neither server dropped a client up to 300, ENet's ping stayed at about 40 ms or less, and the real difference was missed snapshots above about 160 clients. See [Final Results](#final-results).
-
-| Backend | Result |
-|:---|:---|
-| **C++ UDP** | ✅ 300 clients, ~19 Hz tick rate, <5% server CPU, 7 ms p95 latency |
-| **Godot ENet** | ⚠️ 300 clients connected, but degraded sharply after ~148 clients — p95 latency exceeded 2,000 ms. Server CPU stayed low; the client VMs running headless Godot hit 100% CPU, revealing that ENet is expensive on the *client* side. |
+With both protocol fixes in, the full benchmark ran 8 times per server: a ladder from 1 to 300 clients and 20-minute holds at 180, 260, 270 and 300 clients. Early quick runs made it look like ENet fell apart after about 148 clients, but the full runs showed otherwise. The results and graphs are in [Final Results](#final-results).
 
 ---
 
@@ -207,48 +202,9 @@ By default this tests both ENet and C++ from 1 up to 300 clients, holding each c
 
 ---
 
-## Collected Data and Benchmarks
-
-The interactive charts below use [Plotly](https://github.com/plotly/plotly.js).
-
-> **Experiment Configuration:** The graphs below use an expedited run — 1 repetition and 3 seconds per state — rather than the full 3 repetitions × 10 seconds shown in the table. The final paper used the full method; see [Final Results](#final-results).
-
-| Setting | Value |
-|---|---:|
-| Backends | ENet binary snapshots, then C++ UDP |
-| Client counts | `1`, then `10`–`300` |
-| States per backend | 292 |
-| Repetitions | 1 |
-| Time per state | 3 seconds |
-| Total measurements | 1,752 |
-| Server VM | `e2-standard-2` |
-| Client VMs | 3 × `e2-standard-2` |
-| Zone | `us-central1-a` |
-| Join requirement | 99% |
-| C++ tick requirement | 18 Hz |
-| Incomplete snapshot limit | 1% |
-| Raw measurement time | 4 hr 52 min |
-| Actual time taken | 7 hours |
-
-*(Raw data: [Google Sheets](https://docs.google.com/spreadsheets/d/1rQc6ibDetFkvrBfHuUWH_5sg4bLNB1bK8w70V8-WLwM/edit?gid=0#gid=0))*
-
-### Received Rate vs. Target Clients
-
-{{< graph metric="receive_per_client_sec" src="/graphs/nodestrike/received-rate-vs-target-clients.svg" alt="ENet and C++ received messages per client per second versus target clients." >}}
-
-Each backend has 292 recorded points: 1 client, then 10–300 in single increments. Values are unsmoothed, including the ENet spike at 300 clients.
-
-### Packet Loss Events vs. Target Clients
-
-{{< graph metric="loss_events" src="/graphs/nodestrike/packet-loss-events-vs-target-clients.svg" alt="ENet and C++ recorded packet loss events versus target clients." >}}
-
-`loss_events` is a raw event count, not a percentage. C++ records zero loss events at every client count in this dataset. Measurement durations vary, so counts are not normalized per second.
-
----
-
 ## Final Results
 
-The finished paper is **Custom UDP Server vs. Godot ENet: A Cloud Benchmark of Multiplayer Server Capacity** (CSC 499 Senior Research Methods, Fall 2026, mentored by Dr. Girard). It reran everything with both protocol fixes applied, 8 full runs per server, and 10 seconds per client step, so these numbers replace the early ones above.
+The finished paper is **Custom UDP Server vs. Godot ENet: A Cloud Benchmark of Multiplayer Server Capacity** (CSC 499 Senior Research Methods, Fall 2026, mentored by Dr. Girard). It reran everything with both protocol fixes applied, 8 full runs per server, and 10 seconds per client step, so these numbers replace the early quick runs.
 
 📄 **[Download the full paper (PDF, 23 pages)](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf)**
 
@@ -266,6 +222,13 @@ So, for a Godot developer: **ENet is enough** when a couple of milliseconds of p
 Both servers ran the same workload, **NodeStrike**: a 20×20 grid where every client is a bot that moves one tile per tick and reports its position. The server runs at **20 Hz** (one tick every 50 ms). Each tick it reads the positions that came in, updates its player table, and sends every client a **snapshot** of where everyone is (16 + 12N bytes for N players).
 
 Everything ran on Google Cloud in one zone: one `e2-standard-2` server VM and three `n2-standard-4` client VMs, all driven by an automated harness.
+
+{{< rawhtml >}}
+<figure class="paper-figure">
+<a href="/graphs/nodestrike/final/test-setup.png"><img src="/graphs/nodestrike/final/test-setup.png" alt="Test setup: a local control machine drives one server VM and three client VMs on Google Cloud" loading="lazy"></a>
+<figcaption>Where a test runs. The local runner creates the VMs, starts the server and bots, and downloads the results.</figcaption>
+</figure>
+{{< /rawhtml >}}
 
 | Term | Meaning |
 |:---|:---|
@@ -293,6 +256,22 @@ Mean of 8 runs at selected client counts (lowest and highest run in brackets):
 
 Over a whole ladder run, the C++ server missed **0 snapshots in 7 of 8 runs** (5 in the other). ENet missed between **3,807 and 6,951** per run. Both servers kept 100% of clients responding and held 20 Hz the whole way.
 
+{{< rawhtml >}}
+<figure class="paper-figure">
+<a href="/graphs/nodestrike/final/ladder-results.png"><img src="/graphs/nodestrike/final/ladder-results.png" alt="Ladder results for C++ and ENet from 10 to 299 clients: latency, packet gaps, packet handling, clients responding, tick rate, server CPU" loading="lazy"></a>
+<figcaption>Test 1, progressive ladder. Mean of 8 runs; the shaded band spans the lowest to the highest run. ENet's gaps start climbing around 160 clients while the C++ line stays at zero.</figcaption>
+</figure>
+{{< /rawhtml >}}
+
+The servers weren't the bottleneck. The client VMs running the bots got close to maxed out while the servers barely worked:
+
+{{< rawhtml >}}
+<figure class="paper-figure">
+<a href="/graphs/nodestrike/final/cpu-ladder.png"><img src="/graphs/nodestrike/final/cpu-ladder.png" alt="CPU use on the ladder: client VMs approach 88 to 94 percent, server VMs stay at or below 17 percent" loading="lazy"></a>
+<figcaption>CPU use on the ladder (mean of 8 runs). The test stopped at the limit of the client machines, not the servers.</figcaption>
+</figure>
+{{< /rawhtml >}}
+
 ### Test 2: 20-minute holds
 
 At 300 clients, both servers stayed stable for the full 20 minutes. Every client kept responding, each got about 20 snapshots per second, and the tick rate stayed at 20 Hz.
@@ -300,6 +279,22 @@ At 300 clients, both servers stayed stable for the full 20 minutes. Every client
 - **C++:** ping held near 39 ms, with a median of 0 missed snapshots per run.
 - **ENet:** ping held near 37 ms, but it missed about 70 to 95 snapshots every 10 seconds, a median of 11,391 per run. That's only 0.16% of all snapshots (0.21% in the worst run), but it never stopped.
 - **Server CPU** averaged about 11% for C++ and 16% for ENet.
+
+{{< rawhtml >}}
+<figure class="paper-figure">
+<a href="/graphs/nodestrike/final/hold-300.png"><img src="/graphs/nodestrike/final/hold-300.png" alt="300-client hold over 20 minutes: latency, packet gaps, packet handling, clients responding, tick rate, server CPU" loading="lazy"></a>
+<figcaption>Test 2, 20-minute hold at 300 clients. Median of 8 runs; the band spans the 25th to 75th percentile.</figcaption>
+</figure>
+{{< /rawhtml >}}
+
+Here are the gaps and latency at every hold target. ENet's gaps grow with the load, while the C++ server stays flat at zero:
+
+{{< rawhtml >}}
+<figure class="paper-figure">
+<a href="/graphs/nodestrike/final/hold-all-targets.png"><img src="/graphs/nodestrike/final/hold-all-targets.png" alt="Packet gaps and latency during the 20-minute holds at 180, 260, 270 and 300 clients" loading="lazy"></a>
+<figcaption>Test 2 at every target. Median of 8 runs; the band spans the 25th to 75th percentile.</figcaption>
+</figure>
+{{< /rawhtml >}}
 
 ### Hypothesis tests
 
@@ -315,6 +310,13 @@ Each test compares the 8 runs of one server against the 8 runs of the other (α 
 
 The ping result went the opposite way from what I expected going in: I thought the custom server would win on latency, and it didn't. ENet had lower ping at every load I tested (the paper has all six loads). The gap result matched the prediction. At low loads (10–150 clients) the gap difference was tiny (0.6 vs. 6.5 per run) and doesn't hold up after a Bonferroni correction, so the real difference starts above about 160 clients.
 
+{{< rawhtml >}}
+<figure class="paper-figure">
+<a href="/graphs/nodestrike/final/per-run-tests.png"><img src="/graphs/nodestrike/final/per-run-tests.png" alt="Per-run mean ping and snapshot gaps for each load, C++ against ENet" loading="lazy"></a>
+<figcaption>Every run behind the tests. Left: ENet's ping sits 0.5 to 2.2 ms below C++ at every load. Right: gaps on a log scale (plotted as gaps + 1), where most C++ runs sit at zero.</figcaption>
+</figure>
+{{< /rawhtml >}}
+
 ### Limitations
 
 - The client VMs ran out of CPU before either server did, so neither server's maximum capacity was found.
@@ -323,7 +325,7 @@ The ping result went the opposite way from what I expected going in: I thought t
 
 ### What changed from the early runs
 
-The early numbers in Phase 4 and the expedited graphs above made it look like ENet fell apart after about 148 clients. With the full method, that didn't hold up: ENet never dropped a client and its ping stayed at about 40 ms or less. What does hold up is that ENet loses more snapshots as load grows.
+Early quick runs (1 repetition, 3 seconds per step) made it look like ENet fell apart after about 148 clients, with p95 latency over 2,000 ms. With the full method, that didn't hold up: ENet never dropped a client and its ping stayed at about 40 ms or less. What does hold up is that ENet loses more snapshots as load grows.
 
 Considering how much work each one takes, Godot's ENet server is still a good choice for most games. The custom C++ server earns its extra effort when you need every snapshot at high player counts. Thanks to Dr. Girard for mentoring this project!
 

@@ -19,3 +19,21 @@
 .chart-dialog .chart-canvas { flex: 1; min-height: 0; }
 .chart-dialog [data-action="expand"] { margin-left: auto; }
 @media (max-width: 600px) { .chart-canvas { height: 460px; } .chart-dialog { padding: 12px; } }
+
+/* Figures exported from the NodeStrike paper (white background in both themes). */
+.post-content .paper-figure { margin: 28px 0 36px; }
+.post-content .paper-figure a { display: block; box-shadow: none; }
+.post-content .paper-figure img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+}
+.post-content .paper-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: var(--secondary);
+  text-align: center;
+}
