@@ -288,7 +288,7 @@ A <em>tick</em> is one pass through the server’s main loop. NodeStrike runs 20
 {{< /rawhtml >}}
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-01"><a href="/papers/nodestrike/fig-01.svg"><img src="/papers/nodestrike/fig-01.svg" alt="Timeline of server ticks: healthy, busy and overloaded cases" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-01"><a href="/papers/nodestrike/fig-01.svg"><img style="max-width:811px" src="/papers/nodestrike/fig-01.svg" alt="Timeline of server ticks: healthy, busy and overloaded cases" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 1. Schematic of a server tick (illustrative timings, not measured data). Each tick the server receives client positions, updates its player table, and sends a snapshot; at 20 Hz it has 50 ms for all of it. If the work per tick grows with the number of clients and passes 50 ms (panel C), the tick is not done when the next one is due, so the next tick starts late, as soon as the previous one ends, and the ticks run back to back (see <a href="#sec-arch">Section VI</a> and the tick schedule in <a href="#fig-22">Fig. 22</a>). Fewer snapshots are sent each second, so clients receive fewer updates and see worse ping. In the runs both servers held 20 Hz, so this case did not occur.*
@@ -304,7 +304,7 @@ The goal of this study is to compare the C++ UDP server and the Godot ENet serve
 The goals form a tree (<a href="#fig-02">Fig. 2</a>). Goal 1.1 is the pilot: the progressive ladder (1 to 300 clients) was run first, and the hold targets (180, 260, 270 and 300 clients) were chosen from it, at the counts where the servers were doing noticeably more work, where the gaps rose sharply and where latency changed most. Goal 1.2 is the measurement: 8 ladder runs per server and 8 hold runs per server and target. Each run gives one value per measure, so every test compares 8 values against 8 at a significance level of α = 0.05, two-sided (<a href="#sec-tests">Section X</a>). For the ladder, “low” and “high” load are 10–150 and 200–299 clients; this split was chosen from the ladder data after the runs, not planned beforehand (<a href="#sec-tests">Section X</a>).
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-02"><a href="/papers/nodestrike/fig-02.svg"><img src="/papers/nodestrike/fig-02.svg" style="max-width:518px" alt="Goal tree: Goal 1 split into the pilot ladder and the measured runs, which test hypotheses H1 to H3" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-02"><a href="/papers/nodestrike/fig-02.svg"><img style="max-width:471px" src="/papers/nodestrike/fig-02.svg" alt="Goal tree: Goal 1 split into the pilot ladder and the measured runs, which test hypotheses H1 to H3" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 2. Goal tree. The pilot ladder (Goal 1.1) chose the hold targets; the measured runs (Goal 1.2) test one null hypothesis for each primary measure.*
@@ -330,7 +330,7 @@ The goals form a tree (<a href="#fig-02">Fig. 2</a>). Goal 1.1 is the pilot: th
 The benchmark consists of three software components and one instrument layer. The first component is the shared Godot client, which implements both an ENet transport path using the built-in `ENetMultiplayerPeer` class and a raw UDP transport path using the `PacketPeerUDP` class. The client sends its NodeStrike player state upstream and applies the game state that the server relays back downstream. The second component is the Godot ENet headless dedicated server, which is the same Godot project started in the server role without a window, running NodeStrike server logic and managing connections through ENet. The third component is the custom C++ UDP dedicated server, which binds a UDP socket on a configurable port, maintains a client registry indexed by IP and port, and relays the latest state of every player to all registered clients on a fixed tick interval (<a href="#fig-03">Fig. 3</a>). The bots move themselves; neither server moves players, both collect the positions the clients send and relay them.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-03"><a href="/papers/nodestrike/fig-03.svg"><img src="/papers/nodestrike/fig-03.svg" style="max-width:534px" alt="The C++ UDP server and the ENet headless server, each serving Godot clients" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-03"><a href="/papers/nodestrike/fig-03.svg"><img style="max-width:485px" src="/papers/nodestrike/fig-03.svg" alt="The C++ UDP server and the ENet headless server, each serving Godot clients" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 3. The two backends under test and the shared Godot client. The same client script talks to the C++ server over raw UDP and to the Godot ENet server through ENet.*
@@ -367,7 +367,7 @@ The Godot side is one Godot 4.7 project, NodeStrike, with one script, `main.gd` 
 A client spawns a bot, picks a goal tile, moves one tile per tick from its own 20 Hz timer and sends its position every tick, as an 18-byte STATE datagram over UDP or as a remote procedure call over ENet. In ENet server mode the same script creates an ENet multiplayer peer (up to 2,048 clients), runs a 20 Hz timer, drops clients that have been silent for more than 5 s and, every tick, sends one snapshot to every peer by remote procedure call. Headless benchmark clients draw nothing; they print ping, packets sent and received, and snapshot gaps. Two smaller scripts, `enet_server.gd` and `enet_client.gd`, form a simpler ENet pair that the benchmark does not use.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-04"><a href="/papers/nodestrike/fig-04.svg"><img src="/papers/nodestrike/fig-04.svg" style="max-width:567px" alt="One Godot script, main.gd, started as a UDP client, an ENet client or an ENet server" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-04"><a href="/papers/nodestrike/fig-04.svg"><img style="max-width:515px" src="/papers/nodestrike/fig-04.svg" alt="One Godot script, main.gd, started as a UDP client, an ENet client or an ENet server" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 4. The Godot project. One script is started in different modes. A UDP client talks to the separate C++ server; an ENet client talks to the same project started as an ENet server.*
@@ -377,19 +377,19 @@ A client spawns a bot, picks a goal tile, moves one tile per tick from its own 2
 NodeStrike is a small grid game intended to produce a consistent and easy-to-scale network workload (<a href="#fig-05">Fig. 5</a>). Players spawn on a 20×20 grid map. Each client is a bot that picks a goal tile and moves toward it one tile per 20 Hz tick; on reaching the goal it picks a new one. The game requires only two pieces of synchronized state per tick: the position of every player and the goal tile of every player. The bot’s only output is its own position and goal. This minimizes the complexity of the network behavior and simplifies the game so that it is easier to measure performance between backends rather than the game logic. <a href="#fig-06">Fig. 6</a> shows how the server’s table of players reaches each client, and <a href="#fig-07">Fig. 7</a> how one snapshot is packed.
 
 {{< rawhtml >}}
-<figure class="paper-diagram paper-diagram-photo" id="fig-05"><a href="/papers/nodestrike/fig-05.svg"><img src="/papers/nodestrike/fig-05.svg" alt="Two screenshots of the NodeStrike client on its 20 by 20 grid: when joining and while running" loading="lazy"></a></figure>
+<figure class="paper-diagram paper-diagram-photo" id="fig-05"><a href="/papers/nodestrike/fig-05.svg"><img style="max-width:1041px" src="/papers/nodestrike/fig-05.svg" alt="Two screenshots of the NodeStrike client on its 20 by 20 grid: when joining and while running" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 5. The NodeStrike client (redrawn from a client started in a window; headless benchmark clients draw nothing). The board is the 20×20 grid. (a) When it joins, the only player in view is the client’s own, with its goal. (b) While running, each tick every bot moves one tile toward its goal; the server’s snapshot tells each client where every other player is, and the client only draws it. Each player’s pale hollow square is that player’s goal.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram paper-diagram-photo" id="fig-06"><a href="/papers/nodestrike/fig-06.svg"><img src="/papers/nodestrike/fig-06.svg" alt="Server player table and client view side by side, linked by snapshots and position updates" loading="lazy"></a></figure>
+<figure class="paper-diagram paper-diagram-photo" id="fig-06"><a href="/papers/nodestrike/fig-06.svg"><img style="max-width:875px" src="/papers/nodestrike/fig-06.svg" alt="Server player table and client view side by side, linked by snapshots and position updates" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 6. Server and client side by side (redrawn). The server keeps every player in a table (a Godot Dictionary, id → position and goal). Every tick it packs the table into bytes and sends it. Each client unpacks the bytes into its own table of the same name and draws it, so the two screens show the same players and follow each other, about one network trip apart. The client’s only extra is the white outline on its own square. Going the other way, each client sends only its own row.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-07"><a href="/papers/nodestrike/fig-07.svg"><img src="/papers/nodestrike/fig-07.svg" alt="Byte layout of one ENet snapshot: 16-byte header and a 12-byte block per player" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-07"><a href="/papers/nodestrike/fig-07.svg"><img style="max-width:902px" src="/papers/nodestrike/fig-07.svg" alt="Byte layout of one ENet snapshot: 16-byte header and a 12-byte block per player" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 7. How one snapshot is packed (ENet backend, default binary format). The server writes the header and then one 12-byte block per player into one byte array with `encode_u32`/`encode_u16` and sends it as a remote procedure call. The client reads the same positions back with `decode_u32`/`decode_u16`. Header byte 6 (H) is a display flag: it is 1 while the `H` key overlay is switched on at a windowed server, so that every client draws the same overlay, and 0 otherwise; it is always 0 in the benchmark, which runs headless. Byte 7 (ver) is the snapshot format version, which a client checks before reading. The alternative `--enet-snapshot=variant` sends the same rows as a list of dictionaries, with the keys `id, x, y, gx, gy` sent as text each time.*
@@ -401,7 +401,7 @@ NodeStrike is a small grid game intended to produce a consistent and easy-to-sca
 The custom C++ UDP service uses a format that defines how each packet is parsed and delivered. Each packet begins with a one-byte message type and a one-byte protocol version, followed by a payload that depends on the type of data being sent (<a href="#table-vi">Table VI</a> and <a href="#fig-08">Fig. 8</a>). JOIN is sent by a client requesting to join, and the server answers with an ACK that carries the player id. STATE is sent by a connected client every tick with its position, a timestamp, a sequence number, and its goal tile. TICK is the snapshot that the server broadcasts to every client: a 16-byte header followed by 12 bytes (id, position and goal) for each player, split into datagrams of at most 1,200 bytes. No separate INPUT, HEARTBEAT, or DISCONNECT message is used: the STATE message sent every tick already tells the server that the client is alive, and a client that goes silent is evicted by timeout. In contrast to this custom approach, the ENet transport path utilizes Godot’s native packet serialization, and its snapshot is a byte array of the same size. While this methodology diverges from the custom C++ implementation, it maintains a degree of functional equivalence sufficient for the comparative requirements of the benchmark.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-08"><a href="/papers/nodestrike/fig-08.svg"><img src="/papers/nodestrike/fig-08.svg" style="max-width:532px" alt="Byte layouts and hex examples of the JOIN, ACK and STATE messages" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-08"><a href="/papers/nodestrike/fig-08.svg"><img style="max-width:484px" src="/papers/nodestrike/fig-08.svg" alt="Byte layouts and hex examples of the JOIN, ACK and STATE messages" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 8. Messages sent upstream (JOIN, STATE) and the acknowledgement (ACK) of the C++ server protocol. The snapshot (TICK) layout is shown in <a href="#fig-07">Fig. 7</a>. Top: the layout of each message (a box is as wide as its field, one unit per byte). Bottom: an example of each message, with its values and its bytes in hexadecimal. Every message starts with t, a one-byte message type (for example STATE or JOIN), and v, a one-byte protocol version. JOIN asks to join; ACK answers with the new player id; STATE carries the player’s tile position (x, y), the time it was sent (timestamp), a count of STATE messages sent so far (number) and its goal tile (gx, gy).*
@@ -411,7 +411,7 @@ The custom C++ UDP service uses a format that defines how each packet is parsed 
 To address the challenge of silent disconnections, the server records a high-resolution timestamp for each client every time it receives a message from it. A client sends its state every tick (20 times per second), so this also serves as the heartbeat. Once per tick, the server compares the current system time against the last-seen timestamp of every registered client, evicting any client whose silence exceeds a predefined threshold. This timeout is set to five seconds to maintain functional equivalence with the ENet server, ensuring that connection management remains comparable across both backends (<a href="#fig-09">Fig. 9</a>).
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-09"><a href="/papers/nodestrike/fig-09.svg"><img src="/papers/nodestrike/fig-09.svg" alt="Timeline of a client going silent and being removed after 5 seconds" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-09"><a href="/papers/nodestrike/fig-09.svg"><img style="max-width:935px" src="/papers/nodestrike/fig-09.svg" alt="Timeline of a client going silent and being removed after 5 seconds" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 9. How a client is dropped (schematic, not to scale). Every STATE message a client sends resets the server’s “last seen” time for it, so the STATEs sent every tick act as a heartbeat. Once per tick the server checks the time since last seen; after more than 5 s of silence the client is removed from the player table and gets no more snapshots. Both servers use the same rule. A client that only falls behind but still sends STATE is never dropped; it shows up as late snapshots and gaps instead. Clients dropped counts the clients removed this way during a run (not the clean shutdown at the end): 0 for both servers, in every ladder and every 20-minute hold.*
@@ -428,7 +428,7 @@ The C++ server is one file, `server/main.cpp` (about 590 lines) of C++17, using 
 {{< /rawhtml >}}
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-10"><a href="/papers/nodestrike/fig-10.svg"><img src="/papers/nodestrike/fig-10.svg" style="max-width:549px" alt="Clients, Linux kernel receive and send buffers, and the C++ server loop" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-10"><a href="/papers/nodestrike/fig-10.svg"><img style="max-width:499px" src="/papers/nodestrike/fig-10.svg" alt="Clients, Linux kernel receive and send buffers, and the C++ server loop" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 10. Data flow between the clients, the kernel socket buffers and the C++ server. The server program has no queue of its own: packets wait in the kernel’s receive and send buffers (shaded cells), which drop or block when full.*
@@ -445,7 +445,7 @@ The biggest difference between the two servers is what runs inside them. The C++
 {{< /rawhtml >}}
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-11"><a href="/papers/nodestrike/fig-11.svg"><img src="/papers/nodestrike/fig-11.svg" alt="Sequence diagram of messages between one player and the server, with one lost TICK" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-11"><a href="/papers/nodestrike/fig-11.svg"><img style="max-width:899px" src="/papers/nodestrike/fig-11.svg" alt="Sequence diagram of messages between one player and the server, with one lost TICK" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 11. Messages between one player and the server (C++ protocol names, <a href="#table-vi">Table VI</a>; the ENet backend sends the same information by remote procedure calls). After JOIN and ACK, the player sends a STATE and the server sends a TICK snapshot every tick, 20 times a second. Ping is the time from the last STATE until the next snapshot arrives; a lost snapshot shows up as a missing number.*
@@ -455,7 +455,7 @@ The biggest difference between the two servers is what runs inside them. The C++
 Both servers run headless on a Google Cloud machine. In a normal Godot client, the engine runs five subsystems: rendering, audio, physics, game logic, and networking. In headless mode, rendering and audio are disabled, but physics, game logic, and networking continue to execute inside the engine process (<a href="#fig-12">Fig. 12</a>). The custom C++ UDP server runs only the networking layer and the minimum logic required to keep the player table and relay it. This difference in engine overhead is precisely what the benchmark is designed to characterize.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-12"><a href="/papers/nodestrike/fig-12.svg"><img src="/papers/nodestrike/fig-12.svg" style="max-width:501px" alt="Engine subsystems in a normal Godot client and in a headless server" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-12"><a href="/papers/nodestrike/fig-12.svg"><img style="max-width:455px" src="/papers/nodestrike/fig-12.svg" alt="Engine subsystems in a normal Godot client and in a headless server" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 12. What the Godot engine runs in a normal client and in headless mode. The C++ server runs only a networking layer and the minimum game logic.*
@@ -465,13 +465,13 @@ Both servers run headless on a Google Cloud machine. In a normal Godot client, t
 Every 50 ms the server does the same five things, in this order (<a href="#fig-13">Fig. 13</a>). If steps 1 to 4 take less than 50 ms, it waits for the next tick. If they take longer, the next tick starts late, as soon as the work is done (<a href="#fig-14">Fig. 14B</a>); only if the server falls more than a whole tick behind does it skip ahead.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-13"><a href="/papers/nodestrike/fig-13.svg"><img src="/papers/nodestrike/fig-13.svg" style="max-width:554px" alt="The five steps of a server tick in a loop: receive, drop and update, snapshot, send, wait" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-13"><a href="/papers/nodestrike/fig-13.svg"><img style="max-width:503px" src="/papers/nodestrike/fig-13.svg" alt="The five steps of a server tick in a loop: receive, drop and update, snapshot, send, wait" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 13. The server tick. Steps 1 to 4 are the work; step 5 is spare time. The more clients there are, the longer steps 3 and 4 take. Neither server moves the players: the bots move themselves, and the server keeps and relays their latest positions.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-14"><a href="/papers/nodestrike/fig-14.svg"><img src="/papers/nodestrike/fig-14.svg" alt="Timing of one C++ server tick at 300 clients, and an overloaded tick" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-14"><a href="/papers/nodestrike/fig-14.svg"><img style="max-width:954px" src="/papers/nodestrike/fig-14.svg" alt="Timing of one C++ server tick at 300 clients, and an overloaded tick" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 14. Work inside one server tick. (A) The five steps of one 20 Hz tick of the C++ server at 300 clients and how full the kernel receive buffer is during the tick. The work takes roughly a quarter of the tick, in line with the measured server CPU; the send step grows fastest with the number of clients, and while it runs no packets are read. (B) An overloaded tick: tick 1 is not done at 50 ms, so tick 2 starts late, as soon as tick 1 ends, and tick 3 is back on time. Only a server that falls more than a whole tick behind skips ahead (<a href="#fig-22">Fig. 22</a>), and then fewer than 20 snapshots leave that second. Timings are illustrative; both servers held 20 Hz at every tested load.*
@@ -491,19 +491,19 @@ Each snapshot lists every player, and every client gets one. So when the number 
 A client counts as <em>responding</em> if it received at least one new snapshot during the measurement period. While the server keeps up, every client gets a snapshot every tick. Once the work per tick is too much, snapshots arrive late, get skipped, or pile up behind each other, and some clients stop receiving any. <a href="#fig-16">Fig. 16</a> shows the chain of events, <a href="#fig-17">Fig. 17</a> shows what one client sees, and <a href="#fig-18">Fig. 18</a> shows where a snapshot can be lost.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-16"><a href="/papers/nodestrike/fig-16.svg"><img src="/papers/nodestrike/fig-16.svg" style="max-width:567px" alt="Chain of events with few clients versus too many clients" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-16"><a href="/papers/nodestrike/fig-16.svg"><img style="max-width:515px" src="/papers/nodestrike/fig-16.svg" alt="Chain of events with few clients versus too many clients" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 16. Left: a server that keeps up. Right: how adding clients leads to fewer clients responding. The dashed arrows show that removing load reverses it.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-17"><a href="/papers/nodestrike/fig-17.svg"><img src="/papers/nodestrike/fig-17.svg" alt="Snapshots received over ten ticks: healthy, struggling and not responding clients" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-17"><a href="/papers/nodestrike/fig-17.svg"><img style="max-width:884px" src="/papers/nodestrike/fig-17.svg" alt="Snapshots received over ten ticks: healthy, struggling and not responding clients" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 17. What one client receives over ten ticks (500 ms, schematic). Each column is one tick, and the dot is the snapshot the server should send in it. Healthy: all ten arrive on time. Struggling: six arrive late (the arrow shows how late) and four never arrive, which the client counts as gaps. Not responding: none arrive, so the client is counted as not responding.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-18"><a href="/papers/nodestrike/fig-18.svg"><img src="/papers/nodestrike/fig-18.svg" alt="Path of a snapshot from server VM to client VM, with the five places it can be lost" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-18"><a href="/papers/nodestrike/fig-18.svg"><img style="max-width:1012px" src="/papers/nodestrike/fig-18.svg" alt="Path of a snapshot from server VM to client VM, with the five places it can be lost" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 18. How a snapshot is lost and how it is counted. A snapshot can be lost at five places between the server program and the bot; the bot detects the loss only as a gap in the snapshot sequence numbers, which is the “packet gaps” measure. Dashed boxes: lost snapshots.*
@@ -533,7 +533,7 @@ We run two kinds of test, because they answer different questions.
 <a href="#fig-19">Fig. 19</a> shows the two tests side by side.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-19"><a href="/papers/nodestrike/fig-19.svg"><img src="/papers/nodestrike/fig-19.svg" style="max-width:557px" alt="Schematic of the progressive ladder and the hold test" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-19"><a href="/papers/nodestrike/fig-19.svg"><img style="max-width:506px" src="/papers/nodestrike/fig-19.svg" alt="Schematic of the progressive ladder and the hold test" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 19. The two kinds of test (schematic). The ladder keeps adding clients and shows where performance breaks. The hold stops at a target and shows whether performance stays steady.*
@@ -550,7 +550,7 @@ We run two kinds of test, because they answer different questions.
 6. When the run ends, all files are downloaded to the local control machine, the VMs are deleted, and analysis scripts merge the repetitions and count the clients dropped in each run.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-20"><a href="/papers/nodestrike/fig-20.svg"><img src="/papers/nodestrike/fig-20.svg" alt="Test setup: a local control machine, one server VM and three client VMs in one Google Cloud zone" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-20"><a href="/papers/nodestrike/fig-20.svg"><img style="max-width:892px" src="/papers/nodestrike/fig-20.svg" alt="Test setup: a local control machine, one server VM and three client VMs in one Google Cloud zone" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 20. Where a test runs. The runner on the local control machine creates one server VM and three client VMs, starts the server, tells each client VM how many bots to run, and downloads the results afterwards. The bots and the server talk to each other over the cloud’s private network (a switch). Each client VM runs about a third of the bots, so the server sees all of them as one crowd.*
@@ -624,7 +624,7 @@ The C++ loop starts a tick as soon as it notices that 50 ms have passed, and th
 <a href="#fig-21">Fig. 21</a> counts the ticks of both servers side by side. Each dot is one tick and the number is the tick count.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-21"><a href="/papers/nodestrike/fig-21.svg"><img src="/papers/nodestrike/fig-21.svg" alt="Tick counts over one second for the C++ server with a stopwatch and the ENet server with a timetable" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-21"><a href="/papers/nodestrike/fig-21.svg"><img style="max-width:1017px" src="/papers/nodestrike/fig-21.svg" alt="Tick counts over one second for the C++ server with a stopwatch and the ENet server with a timetable" loading="lazy"></a></figure>
 {{< /rawhtml >}}
 
 *Fig. 21. Counting ticks, C++ against ENet (schematic, each tick noticed 2 ms late). Every dot is one tick and the number is the tick count. The C++ loop restarts its stopwatch at each tick, so its ticks are 52 ms apart and it has counted only 19 ticks after one second. The Godot timer keeps its 50 ms timetable, so its tick 20 arrives at exactly 1000 ms. After 10 ticks the C++ server is already 20 ms behind, and the gap keeps growing.*
