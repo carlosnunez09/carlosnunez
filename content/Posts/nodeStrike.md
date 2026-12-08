@@ -15,7 +15,7 @@ mermaid: true
 
 Hi! In this post, I want to walk through my senior research project for CSC 499 (Senior Research Methods) at Shippensburg University, mentored by Dr. Girard: **NodeStrike**, a controlled performance comparison between Godot's built-in ENet networking stack and a custom C++ UDP dedicated server.
 
-> **Update (December 2026):** The project is finished. See [NodeStrike Results](/posts/nodestrikeresults/) for what it found, or download the [full paper](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf).
+> **Update (December 2026):** The project is finished. See the [final results](/posts/nodestrikeexecution/#final-results) for what it found, or download the [full paper](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf).
 
 If you read my previous post on [Godot and UDP with Python](/posts/pygodot/), you know I've been experimenting with low-level networking in Godot. This project takes that exploration much further into a controlled, empirical benchmark.
 
@@ -285,7 +285,7 @@ The implementation and testing schedule spans Summer through Fall 2026:
 - **PR 2:** Custom C++ UDP server prototype with binary protocol, client registry, and tick broadcast.
 - **PR 3:** NodeStrike demo game complete; shared client connecting seamlessly to both backends.
 - **PR 4:** Benchmark suite execution on GCP; data collection and granular ramp testing. *(Done — see the [Execution post](/posts/nodestrikeexecution/))*
-- **PR 5:** Statistical analysis, final paper, poster presentation, and open-source benchmark release. *(Paper done — see [NodeStrike Results](/posts/nodestrikeresults/))*
+- **PR 5:** Statistical analysis, final paper, poster presentation, and open-source benchmark release. *(Paper done — see the [final results](/posts/nodestrikeexecution/#final-results))*
 
 
-The final results, graphs, and lessons learned are in [NodeStrike Results](/posts/nodestrikeresults/).
+The final results, graphs, and lessons learned are in the [final results](/posts/nodestrikeexecution/#final-results).
