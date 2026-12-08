@@ -68,8 +68,7 @@ params:
     favicon: "favicon.ico"
     favicon16x16: "favicon-16x16.png"
     favicon32x32: "favicon-32x32.png"
-    apple_touch_icon: "<link / abs url>"
-    safari_pinned_tab: "<link / abs url>"
+    apple_touch_icon: "apple-touch-icon.png"
 
   label:
     text: "> $  cd /Home/"
@@ -106,14 +105,6 @@ params:
       url: "https://github.com/carlosnunez09"
     - name: Instagram
       url: "https://www.instagram.com/andmecarlos/?hl=en"
-
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
 
   cover:
     hidden: true # hide everywhere but not in structured data
