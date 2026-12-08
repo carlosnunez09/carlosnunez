@@ -13,6 +13,7 @@ This is a personal portfolio/blog website built with Hugo static site generator,
 - **Config File**: hugo.yml (YAML format)
 - **Base URL**: https://andmecarlos.com/
 - **Default Theme**: Dark mode with toggle available
+- **Table of contents**: `markup.tableOfContents` is `startLevel: 2`, `endLevel: 4`, unordered (includes the paper's lettered h4 subsections)
 - **Pagination**: Uses `pagination.pagerSize: 10` (updated from deprecated `paginate`)
 
 ## Development Commands
@@ -75,6 +76,14 @@ The About Me page uses a static timeline with dates beside entries on desktop an
 Repeated Material Handler summer roles are grouped, and skills are organized into categories.
 Page-specific styles live in `assets/css/extended/about.css`. Keep the content visible without JavaScript,
 use the site's neutral palette, and hide blog metadata and breadcrumbs on this page.
+
+### Reading Experience (posts)
+Posts read like a docs site (Cloudflare docs / makingsoftware.com as references), monochrome only.
+- **Fonts**: self-hosted variable Inter (UI, body, headings) and JetBrains Mono (code, small labels) in `static/fonts/` (latin and latin-ext woff2 from `@fontsource-variable/*`, ~188 KB total). `@font-face` rules and the `--font-sans` / `--font-mono` variables live in `assets/css/extended/fonts.css`; the main Inter file is preloaded from `layouts/partials/extend_head.html`. Use the variables instead of hard-coded stacks (the ASCII ocean, Plotly charts and the paper's Times-like figures are intentionally left alone). No Google Fonts or CDN fonts.
+- **Colours**: refined neutral light/dark palettes in `assets/css/extended/custom.css` (page #fff / #161616, surface #f6f6f7 / #1f1f1f, secondary #5f6368 / #a3a3a3). Charts in `paperchart.js` and `graphs.js` use #161616 as the dark background.
+- **Type and layout**: `assets/css/extended/editorial.css`. Body 17px/1.7 (16.5px on phones), text blocks limited to `--measure` (42rem), wide blocks (figures, tables, charts, code, iframes, callouts) use the full content column (940px). Single posts use a grid `[toc 248px] [content 940px]` with a 56px gap from 1100px up; below that it is one column. The header nav and article share the same max width on posts and the post list. The header is not sticky, so the sidebar sticks at `--sticky-top` (24px).
+- **Table of contents**: `layouts/partials/toc.html` renders `<aside class="post-toc">` with a `<details>` (open without JS; collapsed card under 1100px, always-open sticky sidebar above). Styles are in `assets/css/extended/toc.css`; `assets/js/toc.js` (loaded from `extend_footer.html` only on pages with a TOC) adds scroll-spy (`aria-current="true"`), keeps the active link visible inside the sidebar, opens only the active branch (children also open on keyboard focus) and draws a 2px reading-progress bar.
+- **Code**: dark blocks in dark mode (an-old-hope), light surface with GitHub-like tokens in light mode (overrides at the end of `editorial.css`).
 
 ### ASCII Background Animation (Home Page)
 The homepage features an animated ASCII art background:

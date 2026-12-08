@@ -1,0 +1,2 @@
+{{- /* Preload the main Inter file so the first paint of body text does not wait for the stylesheet's font request. */ -}}
+<link rel="preload" href="{{ "fonts/inter-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

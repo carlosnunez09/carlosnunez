@@ -4,7 +4,7 @@
   const requests = new Map();
   function palette() {
     const dark = document.documentElement.classList.contains('dark') || document.body.classList.contains('dark');
-    return { text: dark ? '#ddd' : '#333', grid: dark ? '#ffffff20' : '#00000018', background: dark ? '#1d1e20' : '#fff', blue: dark ? '#6aafff' : '#1967b3', orange: dark ? '#ffb16b' : '#b94f0c' };
+    return { text: dark ? '#ddd' : '#333', grid: dark ? '#ffffff20' : '#00000018', background: dark ? '#161616' : '#fff', blue: dark ? '#6aafff' : '#1967b3', orange: dark ? '#ffb16b' : '#b94f0c' };
   }
   for (const figure of document.querySelectorAll('.interactive-graph')) {
     const plot = figure.querySelector('.chart-plot');

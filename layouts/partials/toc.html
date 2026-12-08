@@ -1,0 +1,20 @@
+{{- /* Docs-style "On this page" sidebar. Wide screens: sticky left column. Narrow screens: collapsed card above the article.
+       Without JavaScript the full list is shown (the details element is open by default). assets/js/toc.js adds scroll-spy. */ -}}
+{{- $headers := findRE "<h[2-4][^>]*>(.|\n)+?</h[2-4]>" .Content -}}
+{{- if ge (len $headers) 1 -}}
+<aside class="post-toc" aria-label="On this page">
+  <details class="post-toc__details" open>
+    <summary class="post-toc__title"><span>On this page</span></summary>
+    <div class="post-toc__body">
+      {{- .TableOfContents -}}
+    </div>
+  </details>
+</aside>
+<script>
+  /* Collapse the card on narrow screens before first paint; the sidebar stays open on wide ones. */
+  (function () {
+    var d = document.currentScript.previousElementSibling.querySelector('details');
+    if (d && !window.matchMedia('(min-width: 1100px)').matches) d.open = false;
+  })();
+</script>
+{{- end -}}
