@@ -1,0 +1,95 @@
+/* NodeStrike simulator (shortcode "nodestrike-sim", drawn by assets/js/nodestrike-sim.js).
+   The script sets --ns-blue, --ns-orange, --ns-red and --ns-text on the figure from the same palette as paperchart.js. */
+.post-content .nssim {
+  --ns-blue: #1967b3; --ns-orange: #b94f0c; --ns-red: #c62828;
+  container-type: inline-size;
+  width: 100%; margin: 24px 0 12px; padding: 14px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--entry);
+}
+.post-content .nssim [hidden] { display: none !important; }
+.post-content .nssim p { margin: 0; }
+.nssim-title { font-size: 1.05em; font-weight: 700; color: var(--primary); text-align: center; margin-bottom: 10px !important; }
+.post-content .nssim-fallback, .post-content .nssim-error {
+  padding: 12px 14px; font-size: 0.9em; color: var(--secondary); border: 1px dashed var(--border); border-radius: 6px;
+}
+.nssim fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.nssim legend, .nssim-group > label { font-size: 0.75em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--secondary); padding: 0; }
+
+.nssim-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; }
+.nssim-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nssim-group legend { float: left; margin-right: 6px; }
+fieldset.nssim-group { display: flex; }
+.nssim-clients { flex: 1 1 260px; flex-wrap: nowrap; }
+.nssim-clients input[type="range"] { flex: 1 1 120px; min-width: 80px; accent-color: var(--ns-blue); }
+.nssim-clients input[type="number"] { width: 4.6em; }
+.nssim input[type="number"] {
+  font: inherit; font-size: 0.95em; padding: 4px 6px; color: var(--primary); background: var(--code-bg);
+  border: 1px solid var(--border); border-radius: 6px;
+}
+.nssim button, .nssim-seg span {
+  font: inherit; font-size: 0.85em; line-height: 1.2; padding: 6px 11px; color: var(--primary); background: var(--code-bg);
+  border: 1px solid var(--border); border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.nssim button:hover, .nssim-seg span:hover { border-color: var(--secondary); }
+.nssim button[aria-pressed="true"].is-active, .nssim button.is-active { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.nssim-seg { display: inline-block; position: relative; }
+.nssim-seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.nssim-seg input:checked + span { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
+.nssim :focus { outline: none; }
+.nssim button:focus-visible, .nssim input[type="number"]:focus-visible, .nssim input[type="range"]:focus-visible,
+.nssim-seg input:focus-visible + span, .nssim summary:focus-visible, .nssim canvas:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+.nssim-swatch { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--ns-blue); }
+.nssim-seg-enet .nssim-swatch { border-top: 3px dashed var(--ns-orange); }
+.nssim-run { flex-wrap: wrap; }
+.nssim-speed { display: inline-flex; align-items: center; gap: 6px; }
+.nssim-status { min-height: 1.4em; font-size: 0.8em; color: var(--secondary); margin: 6px 0 4px !important; }
+
+.nssim-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 4px; }
+@container (min-width: 620px) {
+  .nssim-stage { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; }
+}
+.nssim-cap { font-size: 0.78em; font-weight: 700; color: var(--secondary); margin: 2px 0 4px !important; }
+.nssim-side .nssim-cap:not(:first-child) { margin-top: 10px !important; }
+.nssim-gridbox { min-width: 0; max-width: 420px; width: 100%; margin: 0 auto; }
+.nssim canvas { display: block; width: 100%; touch-action: manipulation; }
+.nssim-grid { aspect-ratio: 1 / 1; border: 1px solid var(--border); border-radius: 4px; cursor: crosshair; }
+.nssim-fan { height: 150px; }
+.nssim-strip { height: 40px; }
+.nssim-hover, .nssim-fanstat, .nssim-tickfacts { font-size: 0.78em; line-height: 1.5; color: var(--secondary); margin-top: 4px !important; }
+.nssim-tickfacts b { color: var(--primary); font-weight: 700; }
+.nssim-steps { list-style: none; margin: 4px 0 0 !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.78em; color: var(--secondary); }
+.nssim-steps li { margin: 0 !important; padding: 0 !important; white-space: nowrap; }
+.nssim-steps li::marker { content: ""; }
+.nssim-steps b { color: var(--primary); font-weight: 700; }
+
+.post-content .nssim .nssim-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 6px; }
+@container (min-width: 520px) { .nssim-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 700px) { .nssim-readouts { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.nssim-tile { margin: 0; padding: 8px 10px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; min-width: 0; }
+.post-content .nssim-tile dt { width: auto; margin: 0; padding: 0; font-size: 0.72em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--secondary); }
+.post-content .nssim-tile dd { width: auto; padding: 0; margin: 0; font-size: 1.6em; font-weight: 700; line-height: 1.2; color: var(--primary); font-variant-numeric: tabular-nums; }
+.nssim-unit { display: block; font-size: 0.72em; line-height: 1.3; color: var(--secondary); }
+.nssim-measured { border-style: dashed; }
+.nssim-meter { display: block; position: relative; height: 6px; margin-top: 5px; background: var(--border); border-radius: 3px; }
+.nssim-meter i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--primary); }
+.nssim-meter-mark { background: var(--ns-red) !important; }
+.nssim-meter-now { width: 8px !important; height: 8px; top: -1px !important; bottom: auto !important; border-radius: 50%; margin-left: -4px; background: var(--ns-blue) !important; }
+.nssim-meter-label { display: block; font-size: 0.68em; color: var(--secondary); margin-top: 2px; }
+
+.nssim-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 0.78em; color: var(--secondary); margin: 10px 0 2px !important; }
+.nssim-key { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); }
+.nssim-key i { display: inline-block; width: 22px; border-top: 3px solid var(--ns-blue); }
+.nssim-key-enet i { border-top: 3px dashed var(--ns-orange); }
+.nssim-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@container (min-width: 560px) { .nssim-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nssim-chart { height: 200px; }
+.nssim-note { font-size: 0.82em; line-height: 1.55; color: var(--secondary); margin-top: 10px !important; }
+.nssim-how { margin-top: 8px; font-size: 0.85em; color: var(--secondary); }
+.nssim-how summary { cursor: pointer; color: var(--primary); font-weight: 700; }
+.nssim-how ul { margin: 6px 0 0; padding-left: 1.2em; }
+.nssim-how li { margin: 4px 0; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  .nssim * { transition: none !important; animation: none !important; }
+}

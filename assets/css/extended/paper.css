@@ -11,7 +11,7 @@
   background: transparent;
 }
 /* Dark theme: invert the light drawings, then rotate hues back so colours keep their hue. */
-body.dark .paper-diagram img { filter: invert(1) hue-rotate(180deg) brightness(0.9); }
+body.dark .paper-diagram img { filter: invert(0.88) hue-rotate(180deg); }
 
 /* Figure captions: the italic paragraph right after a diagram. */
 .post-content .paper-diagram + p {
@@ -99,12 +99,8 @@ body.dark .paper-diagram-photo img {
   color: var(--primary);
 }
 .paperchart-plot { width: 100%; height: 420px; }
-.paperchart-growth .paperchart-plot { height: 360px; }
-.paperchart-clientcpu .paperchart-plot { height: 400px; }
-.paperchart-ladder .paperchart-plot,
-.paperchart-hold300 .paperchart-plot { height: 940px; }
-.paperchart-holdall .paperchart-plot { height: 1000px; }
-.paperchart-runs .paperchart-plot { height: 430px; }
+.post-content .paperchart-growth,
+.post-content .paperchart-clientcpu { max-width: 540px; margin-left: auto; margin-right: auto; }
 .post-content .paperchart-fallback {
   margin: 0;
   padding: 12px 14px;
@@ -117,16 +113,34 @@ body.dark .paper-diagram-photo img {
 /* The caption paragraph that follows each chart. */
 .post-content .paperchart + p { margin-top: 6px; font-size: 0.9em; line-height: 1.6; color: var(--secondary); }
 .post-content .paperchart + p em { font-style: normal; }
-/* Narrow screens: multi-panel figures are stacked in one column (see NARROW in paperchart.js). */
-@media (max-width: 639px) {
-  .paperchart-growth .paperchart-plot { height: 320px; }
-  .paperchart-clientcpu .paperchart-plot { height: 380px; }
-  .paperchart-ladder .paperchart-plot,
-  .paperchart-hold300 .paperchart-plot { height: 1900px; }
-  .paperchart-holdall .paperchart-plot { height: 2300px; }
-  .paperchart-runs .paperchart-plot { height: 760px; }
-}
+/* Narrow screens: multi-panel figures are stacked in one column and heights are set in paperchart.js. */
 @media (prefers-reduced-motion: reduce) {
   .paperchart * { transition: none !important; animation: none !important; }
 }
-.post-content .paperchart-note { margin: 0; font-size: 0.8em; line-height: 1.5; text-align: center; color: var(--secondary); }
+
+/* Fig. 22, the code listing: boxed, plain black on white like the paper's listing (bold keywords, italic comments). */
+.post-content .paper-anchor + .highlight { margin: 28px 0 8px; }
+.post-content .paper-anchor + .highlight pre.chroma {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.8em;
+  line-height: 1.45;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 0;
+}
+.post-content .paper-anchor + .highlight pre.chroma span { color: inherit !important; background: none !important; font-weight: 400; font-style: normal; }
+.post-content .paper-anchor + .highlight pre.chroma .k,
+.post-content .paper-anchor + .highlight pre.chroma .kt { font-weight: 700; }
+.post-content .paper-anchor + .highlight pre.chroma .c1,
+.post-content .paper-anchor + .highlight pre.chroma .cm { font-style: italic; }
+body.dark .post-content .paper-anchor + .highlight pre.chroma { color: var(--primary); background: transparent; border-color: var(--secondary); }
+.post-content .paper-anchor + .highlight + p { margin-top: 6px; font-size: 0.9em; line-height: 1.6; color: var(--secondary); }
+.post-content .paper-anchor + .highlight + p em { font-style: normal; }
+.post-content .paper-anchor + .highlight,
+.post-content .paper-anchor + .highlight pre.chroma code { background: transparent !important; color: inherit !important; padding: 0; }
+.post-content .paper-anchor + .highlight pre.chroma { background: #fff !important; }
+body.dark .post-content .paper-anchor + .highlight pre.chroma { background: transparent !important; }
+.post-content .paper-anchor + .highlight pre.chroma code { font-size: inherit; line-height: inherit; }
+.post-content .paper-anchor + .highlight pre.chroma { white-space: pre-wrap; overflow-wrap: break-word; overflow-x: hidden; }
