@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>CubeKill - offline demo vs a bot</title>
+
+  <script src="libraries/p5.min.js"></script>
+  <script src="libraries/p5.dom.min.js"></script>
+  <script src="libraries/p5.touchgui.js"></script>
+  <script src="libraries/p5play.js"></script>
+  <script src="libraries/planck.min.js"></script>
+
+  <!-- Offline replacement for socket.io + network-adapter.js: simulates a bot opponent -->
+  <script src="demo-adapter.js"></script>
+
+  <script src="sketch.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: #dcdcdc;
+    }
+    canvas { outline: none; }
+    .demo-hint {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      max-width: min(360px, 60vw);
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .55);
+      color: #fff;
+      font: 12px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+      transition: opacity .4s ease;
+    }
+    .cubekill-playing .demo-hint { opacity: .35; }
+    .cubekill-playing .demo-hint .demo-hint__steps { display: none; }
+  </style>
+</head>
+
+<body>
+  <main></main>
+  <div class="demo-hint" aria-live="polite">
+    <strong>Demo:</strong> you vs a bot.
+    <span class="demo-hint__steps">Click play, pick any color, then host or join.</span>
+    Arrows move, mouse aims, click shoots.
+  </div>
+  <script>
+    // Keep keyboard focus in the game when it is embedded in an iframe, and
+    // stop arrow keys / space from scrolling the page around it.
+    (function () {
+      window.addEventListener('pointerdown', function () { window.focus(); }, true);
+      window.addEventListener('keydown', function (e) {
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) !== -1) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    })();
+  </script>
+</body>
+
+</html>
