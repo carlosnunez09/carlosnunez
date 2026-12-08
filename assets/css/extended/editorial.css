@@ -368,3 +368,20 @@ body:has(.posts-index) .nav { max-width: min(calc(var(--post-shell) + var(--gap)
   .post-toc nav a[aria-current="true"]::before { display: none; }
   .post-toc nav a:hover { background: none; }
 }
+
+/* ---- IEEE-style serif for prose; tables, figures, code and charts stay sans/mono ---- */
+:root { --font-serif: "STIX Two Text", "Times New Roman", Times, serif; }
+.editorial-post .post-title,
+.editorial-post .post-description,
+.editorial-post .post-content,
+.editorial-post .post-content :where(h2, h3, h4) { font-family: var(--font-serif); }
+.editorial-post .post-content { font-size: 18.5px; line-height: 1.6; }
+.editorial-post .post-content h2 { font-size: 26px; }
+.editorial-post .post-content h3 { font-size: 21px; }
+.editorial-post .post-content h4 { font-size: 18.5px; }
+.editorial-post .post-title { font-weight: 600; letter-spacing: 0; font-size: clamp(28px, 3.2vw, 38px); }
+.editorial-post .post-description { font-size: 19px; }
+.editorial-post .post-content :where(table, figure, figcaption, .paper-table, .paper-diagram, .paperchart, .game-callout, .nssim, pre, code, kbd) { font-family: var(--font-sans); }
+.editorial-post .post-content :where(pre, code, kbd) { font-family: var(--font-mono); }
+.editorial-post .post-content p { text-align: left; hyphens: manual; }
+@media (max-width: 600px) { .editorial-post .post-content { font-size: 17.5px; } }

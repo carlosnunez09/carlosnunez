@@ -46,3 +46,26 @@ body {
 }
 button, input, textarea, select { font-family: inherit; }
 code, kbd, samp, pre { font-family: var(--font-mono); }
+
+/* IEEE-style Times-like serif (STIX Two Text, SIL OFL) for article prose. */
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/stix-two-text-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/stix-two-text-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/fonts/stix-two-text-latin-600-normal.woff2) format("woff2");
+}
