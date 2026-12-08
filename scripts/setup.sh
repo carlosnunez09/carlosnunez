@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-version=$(sed -n 's/.*HUGO_VERSION = "\([^"]*\)"/\1/p' netlify.toml)
+version=$(tr -d " \r\n" < .hugo-version)
 if [ -x .tools/hugo/hugo ] && .tools/hugo/hugo version | grep -q "v${version}-"; then
   .tools/hugo/hugo version
   exit 0
