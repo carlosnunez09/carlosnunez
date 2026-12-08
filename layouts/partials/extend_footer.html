@@ -3,6 +3,13 @@
   {{- $graphs := resources.Get "js/graphs.js" | minify | fingerprint -}}
   <script defer src="{{ $graphs.RelPermalink }}" integrity="{{ $graphs.Data.Integrity }}"></script>
 {{- end -}}
+{{- if .HasShortcode "paperchart" -}}
+  {{- if not (.HasShortcode "graph") }}
+  <script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
+  {{- end -}}
+  {{- $paperchart := resources.Get "js/paperchart.js" | minify | fingerprint -}}
+  <script defer src="{{ $paperchart.RelPermalink }}" integrity="{{ $paperchart.Data.Integrity }}"></script>
+{{- end -}}
 {{- if .IsHome -}}
     {{- partial "ascii-background.html" . -}}
 {{- end -}}

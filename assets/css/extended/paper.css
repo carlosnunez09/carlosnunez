@@ -87,3 +87,46 @@ body.dark .paper-diagram-photo img {
 
 /* Keep numbers such as "29 (26–31)" on one line; the table scrolls instead. */
 .post-content .paper-table td[style*="right"] { white-space: nowrap; }
+
+/* Interactive redraws of the paper's data figures (shortcode "paperchart", drawn by assets/js/paperchart.js). */
+.post-content .paperchart { width: 100%; margin: 28px 0 8px; padding: 0; }
+.post-content .paperchart-heading {
+  margin: 0 0 4px;
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--primary);
+}
+.paperchart-plot { width: 100%; height: 420px; }
+.paperchart-growth .paperchart-plot { height: 360px; }
+.paperchart-clientcpu .paperchart-plot { height: 400px; }
+.paperchart-ladder .paperchart-plot,
+.paperchart-hold300 .paperchart-plot { height: 940px; }
+.paperchart-holdall .paperchart-plot { height: 1000px; }
+.paperchart-runs .paperchart-plot { height: 430px; }
+.post-content .paperchart-fallback {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 0.9em;
+  color: var(--secondary);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+.paperchart [hidden] { display: none !important; }
+/* The caption paragraph that follows each chart. */
+.post-content .paperchart + p { margin-top: 6px; font-size: 0.9em; line-height: 1.6; color: var(--secondary); }
+.post-content .paperchart + p em { font-style: normal; }
+/* Narrow screens: multi-panel figures are stacked in one column (see NARROW in paperchart.js). */
+@media (max-width: 639px) {
+  .paperchart-growth .paperchart-plot { height: 320px; }
+  .paperchart-clientcpu .paperchart-plot { height: 380px; }
+  .paperchart-ladder .paperchart-plot,
+  .paperchart-hold300 .paperchart-plot { height: 1900px; }
+  .paperchart-holdall .paperchart-plot { height: 2300px; }
+  .paperchart-runs .paperchart-plot { height: 760px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paperchart * { transition: none !important; animation: none !important; }
+}
+.post-content .paperchart-note { margin: 0; font-size: 0.8em; line-height: 1.5; text-align: center; color: var(--secondary); }
