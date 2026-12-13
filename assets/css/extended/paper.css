@@ -150,3 +150,13 @@ body.dark .post-content .paper-anchor + .highlight pre.chroma { color: var(--pri
 body.dark .post-content .paper-anchor + .highlight pre.chroma { background: transparent !important; }
 .post-content .paper-anchor + .highlight pre.chroma code { font-size: inherit; line-height: inherit; }
 .post-content .paper-anchor + .highlight pre.chroma { white-space: pre-wrap; overflow-wrap: break-word; overflow-x: hidden; }
+
+/* Diagrams in the Departure Mono look: square corners, crisp 1px lines, flat fills, no rounded joins. */
+.post-content .paper-diagram__svg { shape-rendering: crispEdges; text-rendering: geometricPrecision; }
+.post-content .paper-diagram__svg :where(rect) { rx: 0; ry: 0; }
+.post-content .paper-diagram__svg :where(path, line, polyline, rect, circle, ellipse, polygon) { stroke-linecap: butt; stroke-linejoin: miter; }
+.post-content .paper-diagram__svg [stroke-width] { stroke-width: 1px; }
+.post-content .paper-diagram__svg circle { shape-rendering: geometricPrecision; }
+/* Quieter accents: a pixel-UI palette of muted tones instead of saturated colours. */
+.paper-diagram { --dg-1: #3b5bdb; --dg-2: #b4541a; --dg-3: #2b8a3e; --dg-4: #7048e8; --dg-fill: color-mix(in srgb, currentColor 5%, transparent); }
+body.dark .paper-diagram { --dg-1: #7c9bff; --dg-2: #f0925a; --dg-3: #63c07a; --dg-4: #a58bff; }
