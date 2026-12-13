@@ -35,7 +35,7 @@
       })), {
         autosize: true, margin: { l: 80, r: 24, t: 60, b: 65 },
         paper_bgcolor: p.background, plot_bgcolor: p.background,
-        font: { color: p.text, family: 'system-ui, sans-serif', size: 14 },
+        font: { color: p.text, family: '"Departure Mono", ui-monospace, monospace', size: 14 },
         hovermode: 'x unified', dragmode: 'zoom',
         hoverlabel: { bgcolor: p.background, font: { color: p.text } },
         legend: { orientation: 'h', x: 0, y: 1.12 },

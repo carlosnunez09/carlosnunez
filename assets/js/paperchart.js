@@ -9,7 +9,7 @@
   if (!figures.length) return;
 
   const NARROW = window.matchMedia('(max-width: 639px)');
-  const SERIF = '"Times New Roman", "Liberation Serif", Tinos, Georgia, serif';
+  const SERIF = '"Departure Mono", ui-monospace, Menlo, Consolas, monospace';
   const requests = new Map();
   const load = (base, name) => {
     const url = base + name;
