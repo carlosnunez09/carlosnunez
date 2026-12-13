@@ -304,8 +304,10 @@ function initMermaid() {
     mermaid.initialize({
         startOnLoad: true,
         theme: isDark ? 'dark' : 'default',
+        themeVariables: { fontFamily: '"Departure Mono", ui-monospace, monospace', fontSize: '14px' },
         flowchart: {
-            curve: 'basis'
+            curve: 'basis',
+            padding: 14
         }
     });
     

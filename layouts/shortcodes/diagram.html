@@ -1,0 +1,7 @@
+{{- /* Inline a paper diagram so its text uses the page's Departure Mono and its ink follows the theme.
+       Usage: {{< diagram id="fig-01" alt="Description" >}}  (reads static/papers/nodestrike/<id>.svg) */ -}}
+{{- $id := .Get "id" -}}
+{{- $svg := readFile (printf "static/papers/nodestrike/%s.svg" $id) -}}
+{{- $svg = replaceRE `^<\?xml[^>]*>\s*` "" $svg -}}
+{{- $svg = replaceRE `<svg ` (printf `<svg class="paper-diagram__svg" role="img" aria-label="%s" ` (.Get "alt")) $svg 1 -}}
+<a class="paper-diagram__link" href="/papers/nodestrike/{{ $id }}.svg">{{ $svg | safeHTML }}</a>
