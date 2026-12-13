@@ -3,6 +3,12 @@
 /* Diagrams exported from the paper PDF as transparent SVGs (black on transparent). */
 .post-content .paper-diagram { margin: 28px 0 8px; }
 .post-content .paper-diagram a { display: block; box-shadow: none; }
+.post-content .paper-diagram { margin-inline: auto; }
+.post-content .paper-diagram__link { display: block; color: var(--content); text-decoration: none; }
+.post-content .paper-diagram__svg { display: block; width: 100%; height: auto; margin: 0 auto; font-family: var(--font-dm); }
+/* Diagram palette: ink is currentColor; accents come from these theme-aware variables. */
+.paper-diagram { --dg-1: #2563eb; --dg-2: #c2410c; --dg-3: #15803d; --dg-4: #7c3aed; --dg-fill: color-mix(in srgb, currentColor 7%, transparent); }
+body.dark .paper-diagram { --dg-1: #6ea8ff; --dg-2: #ff9a62; --dg-3: #5fd58a; --dg-4: #b79cff; }
 .post-content .paper-diagram img {
   width: 100%;
   height: auto;
