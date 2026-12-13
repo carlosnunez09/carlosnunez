@@ -411,3 +411,11 @@ body .post-content [data-custom-class='link'], body .post-content [data-custom-c
   .editorial-post__meta { column-gap: 16px; }
   .editorial-post__meta > * + *::before { content: none; }
 }
+
+/* Mermaid diagrams in the pixel look: square corners, crisp 1px lines, no shadows. */
+.mermaid svg { shape-rendering: crispEdges; }
+.mermaid svg :where(.node rect, .cluster rect, .label-container, rect.basic) { rx: 0 !important; ry: 0 !important; stroke-width: 1px !important; }
+.mermaid svg :where(.edgePath path, .flowchart-link) { stroke-width: 1px !important; }
+.mermaid svg .edgeLabel, .mermaid svg .edgeLabel p, .mermaid svg .edgeLabel span, .mermaid svg .edgeLabel rect, .mermaid svg .labelBkg { background-color: var(--theme) !important; fill: var(--theme) !important; opacity: 1 !important; }
+.mermaid svg .edgeLabel span, .mermaid svg .edgeLabel p { padding: 1px 6px; }
+.mermaid svg .node rect[style*="fill"], .mermaid svg .node polygon[style*="fill"] { filter: saturate(0.7); }
