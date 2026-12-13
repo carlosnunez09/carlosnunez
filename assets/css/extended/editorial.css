@@ -403,3 +403,11 @@ body .post-content [data-custom-class='link'], body .post-content [data-custom-c
 .post-single:not(.editorial-post) .post-meta { font-size: 13px; }
 .post-content :not(pre) > code { font-size: max(0.88em, 12px); }
 .post-single:not(.editorial-post) .post-content a { color: var(--primary); text-decoration: underline; }
+
+@media (max-width: 1099.98px) {
+  .post-toc__details > summary { font-family: var(--font-dm); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--content); }
+}
+@media (max-width: 600px) {
+  .editorial-post__meta { column-gap: 16px; }
+  .editorial-post__meta > * + *::before { content: none; }
+}
