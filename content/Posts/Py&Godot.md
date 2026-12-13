@@ -298,18 +298,24 @@ flowchart LR
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
 
+function pixelMermaidConfig() {
+    const cs = getComputedStyle(document.body);
+    const v = (n, d) => (cs.getPropertyValue(n) || '').trim() || d;
+    const ink = v('--primary', '#1a1a1a'), text = v('--content', ink), line = v('--secondary', '#5f6368'), surface = v('--code-bg', '#f6f6f7');
+    return {
+        theme: 'base',
+        themeVariables: {
+            fontFamily: '"Departure Mono", ui-monospace, monospace', fontSize: '14px',
+            background: 'transparent', primaryColor: surface, primaryBorderColor: ink, primaryTextColor: ink,
+            secondaryColor: surface, tertiaryColor: 'transparent', lineColor: line, textColor: text,
+            clusterBkg: 'transparent', clusterBorder: line, edgeLabelBackground: v('--theme', '#fff'), titleColor: ink
+        },
+        flowchart: { curve: 'linear', padding: 14, htmlLabels: true, nodeSpacing: 50, rankSpacing: 70 }
+    };
+}
+
 function initMermaid() {
-    const isDark = document.documentElement.classList.contains('dark');
-    
-    mermaid.initialize({
-        startOnLoad: true,
-        theme: isDark ? 'dark' : 'default',
-        themeVariables: { fontFamily: '"Departure Mono", ui-monospace, monospace', fontSize: '14px' },
-        flowchart: {
-            curve: 'basis',
-            padding: 14
-        }
-    });
+    mermaid.initialize({ startOnLoad: true, ...pixelMermaidConfig() });
     
     // After mermaid initializes, add click handlers
     setTimeout(() => {
