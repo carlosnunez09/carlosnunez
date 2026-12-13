@@ -377,13 +377,13 @@ A client spawns a bot, picks a goal tile, moves one tile per tick from its own 2
 NodeStrike is a small grid game intended to produce a consistent and easy-to-scale network workload (<a href="#fig-05">Fig. 5</a>). Players spawn on a 20×20 grid map. Each client is a bot that picks a goal tile and moves toward it one tile per 20 Hz tick; on reaching the goal it picks a new one. The game requires only two pieces of synchronized state per tick: the position of every player and the goal tile of every player. The bot’s only output is its own position and goal. This minimizes the complexity of the network behavior and simplifies the game so that it is easier to measure performance between backends rather than the game logic. <a href="#fig-06">Fig. 6</a> shows how the server’s table of players reaches each client, and <a href="#fig-07">Fig. 7</a> how one snapshot is packed.
 
 {{< rawhtml >}}
-<figure class="paper-diagram paper-diagram-photo" id="fig-05"><a href="/papers/nodestrike/fig-05.svg"><img style="max-width:1041px" src="/papers/nodestrike/fig-05.svg" alt="Two screenshots of the NodeStrike client on its 20 by 20 grid: when joining and while running" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-05" style="max-width:900px">{{< diagram id="fig-05" alt="Two screenshots of the NodeStrike client on its 20 by 20 grid: when joining and while running" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 5. The NodeStrike client (redrawn from a client started in a window; headless benchmark clients draw nothing). The board is the 20×20 grid. (a) When it joins, the only player in view is the client’s own, with its goal. (b) While running, each tick every bot moves one tile toward its goal; the server’s snapshot tells each client where every other player is, and the client only draws it. Each player’s pale hollow square is that player’s goal.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram paper-diagram-photo" id="fig-06"><a href="/papers/nodestrike/fig-06.svg"><img style="max-width:875px" src="/papers/nodestrike/fig-06.svg" alt="Server player table and client view side by side, linked by snapshots and position updates" loading="lazy"></a></figure>
+<figure class="paper-diagram" id="fig-06" style="max-width:900px">{{< diagram id="fig-06" alt="Server player table and client view side by side, linked by snapshots and position updates" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 6. Server and client side by side (redrawn). The server keeps every player in a table (a Godot Dictionary, id → position and goal). Every tick it packs the table into bytes and sends it. Each client unpacks the bytes into its own table of the same name and draws it, so the two screens show the same players and follow each other, about one network trip apart. The client’s only extra is the white outline on its own square. Going the other way, each client sends only its own row.*
