@@ -387,3 +387,19 @@ body, .nav, .post-toc, .editorial-post, .posts-index { font-family: var(--font-d
 .post-toc { font-size: 12px; }
 .editorial-post .post-content table { font-size: 12.5px; }
 @media (max-width: 600px) { .editorial-post .post-content { font-size: 14.5px; } }
+
+/* Terms page: imported policy markup hard-codes Arial and black text; make it follow the site font and theme. */
+body .post-content [data-custom-class],
+body .post-content [data-custom-class] * { font-family: var(--font-dm) !important; color: var(--content) !important; }
+body .post-content [data-custom-class='title'], body .post-content [data-custom-class='title'] * { color: var(--primary) !important; font-size: 24px !important; }
+body .post-content [data-custom-class='subtitle'], body .post-content [data-custom-class='subtitle'] * { color: var(--secondary) !important; font-size: 14px !important; }
+body .post-content [data-custom-class^='heading'], body .post-content [data-custom-class^='heading'] * { color: var(--primary) !important; font-size: 18px !important; }
+body .post-content [data-custom-class='link'], body .post-content [data-custom-class='link'] * { color: var(--primary) !important; text-decoration: underline; }
+
+/* Posts that use the plain PaperMod header (hidden from the list, e.g. Terms) get the same calm spacing. */
+.post-single:not(.editorial-post) .post-header { margin: 32px 0 28px; }
+.post-single:not(.editorial-post) .breadcrumbs { margin-bottom: 18px; font-size: 13px; }
+.post-single:not(.editorial-post) .post-title { font-size: clamp(24px, 2.6vw, 30px); font-weight: 400; letter-spacing: 0; line-height: 1.3; margin: 0 0 14px; }
+.post-single:not(.editorial-post) .post-meta { font-size: 13px; }
+.post-content :not(pre) > code { font-size: max(0.88em, 12px); }
+.post-single:not(.editorial-post) .post-content a { color: var(--primary); text-decoration: underline; }
