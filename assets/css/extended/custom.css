@@ -391,3 +391,10 @@ body:has(.profile) .main {
 .confirmation-button:active {
     transform: scale(0.96);
 }
+
+/* Phones: nothing may widen the layout viewport (that zooms the page out). */
+@media (max-width: 700px) {
+    #ascii-ocean { inset: -20vh 0; }
+    .post-single { overflow-x: clip; }
+}
+@media (max-width: 700px) { .profile_inner { overflow-x: clip; } }
