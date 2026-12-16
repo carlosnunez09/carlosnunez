@@ -13,7 +13,26 @@ disableShare: true
 mermaid: true
 math: true
 ---
-> **Update (December 2026):** The final paper is done. Jump to the [Simulator](#nodestrike-simulator), read the full text in [Final Results](#final-results), or download the [PDF](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf).
+<!--
+[INPUT]: NodeStrike benchmark data, simulator and paper figures.
+[OUTPUT]: Project walkthrough and full paper with stable section links.
+[POS]: Posts entry for the UDP and ENet comparison. paper.css styles the reading guide.
+[PROTOCOL]: Update this header on change, then check AGENTS.md
+-->
+
+{{< rawhtml >}}
+<section class="paper-guide" aria-label="Benchmark summary">
+  <strong>Key findings · December 2026</strong>
+  <p>Godot ENet had 0.5–2.2 ms lower ping. The custom C++ server missed fewer game updates, with a clear advantage at 180 clients and above.</p>
+  <p>Both servers kept all 300 bots connected. The client machines limited the test, so the maximum capacity of each server is still unknown.</p>
+  <nav aria-label="Explore the benchmark">
+    <a href="#final-results">Read the paper</a>
+    <a href="#sec-results">Results</a>
+    <a href="#nodestrike-simulator">Simulator</a>
+    <a href="/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf" download>PDF ↓ 23 pages</a>
+  </nav>
+</section>
+{{< /rawhtml >}}
 
 In this post I'll walk through how NodeStrike uses a custom UDP implementation to power online multiplayer in Godot—and why that matters.
 
@@ -209,15 +228,21 @@ NodeStrike is the small grid game behind the benchmark: every client is a bot th
 
 {{< nodestrike-sim >}}
 
-## Final Results
+## Full research paper {#final-results}
 
-Below is the full text of the final paper, **Custom UDP Server vs. Godot ENet: A Cloud Benchmark of Multiplayer Server Capacity**, by Carlos L. Nunez (Department of Computer Science and Engineering, Shippensburg University; mentor: Dr. Girard; CSC 499 Senior Research Methods, Fall 2026).
+**Custom UDP Server vs. Godot ENet: A Cloud Benchmark of Multiplayer Server Capacity**
 
-📄 **[Download the full paper (PDF, 23 pages)](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf)**
+Carlos L. Nunez · Department of Computer Science and Engineering, Shippensburg University; mentor: Dr. Girard; CSC 499 Senior Research Methods, Fall 2026.
+
+[Method](#sec-data) · [Results](#sec-results) · [Conclusion](#sec-conclusion) · [References](#paper-references) · [PDF](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf)
 
 ### Abstract {#paper-abstract}
 
-Developers who build multiplayer games in Godot must choose between the engine’s built-in ENet dedicated server and a custom server written outside the engine. We compare a custom C++ UDP server with Godot’s ENet headless server under the same workload, NodeStrike, a 20×20 grid game in which every client is a bot that moves one tile per 20 Hz tick and reports its position to the server. Both servers run on Google Cloud with one server VM and three client VMs. Two tests are used: a progressive ladder that adds clients from 1 to 300, run eight times per backend, and a 20-minute hold at fixed loads of 180 to 300 clients, run eight times per backend and target. We measure latency, packet handling (snapshots received per client per second), clients dropped, and server tick rate. ENet had slightly lower ping (0.5–2.2 ms) at every load, but the C++ server had far fewer missed snapshots, which for ENet grew into the thousands per run above about 160 clients; neither server dropped a client up to 300, and the client machines, not the servers, set that limit.
+Developers who build multiplayer games in Godot must choose between the engine’s built-in ENet dedicated server and a custom server written outside the engine. We compare a custom C++ UDP server with Godot’s ENet headless server under the same workload, NodeStrike, a 20×20 grid game in which every client is a bot that moves one tile per 20 Hz tick and reports its position to the server.
+
+Both servers run on Google Cloud with one server VM and three client VMs. Two tests are used: a progressive ladder that adds clients from 1 to 300, run eight times per backend, and a 20-minute hold at fixed loads of 180 to 300 clients, run eight times per backend and target. We measure latency, packet handling (snapshots received per client per second), clients dropped, and server tick rate.
+
+ENet had slightly lower ping (0.5–2.2 ms) at every load, but the C++ server had far fewer missed snapshots, which for ENet grew into the thousands per run above about 160 clients; neither server dropped a client up to 300, and the client machines, not the servers, set that limit.
 
 *Index Terms*—game networking, UDP, ENet, Godot, tick rate, server capacity, benchmarking
 
@@ -847,7 +872,15 @@ Five next steps follow from these limits. (1) Find the real client limit by usin
 
 ### XII. Conclusion {#sec-conclusion}
 
-This study compared Godot’s built-in ENet dedicated server with a custom C++ UDP server for the same multiplayer game, NodeStrike. Both were run on Google Cloud with up to 300 scripted Godot clients, in a ladder that adds clients step by step (8 runs per server) and in 20-minute holds (8 runs per server and target), measuring ping, snapshot gaps and clients dropped. For latency (H1) we can reject the null hypothesis at every load, but ENet’s ping was 0.5–2.2 ms lower, a difference that is real but small, so the results suggest that the C++ server does not have lower ping. For packet gaps (H2) we can reject the null hypothesis at 180 clients and above, also after a Bonferroni correction; at 10–150 clients the difference was small (0.6 against 6.5 gaps per run) and does not survive the correction, so the evidence there is weak. The C++ server kept almost every snapshot, while ENet’s gaps reached the thousands per run above about 160 clients, a median of 0.16% of its snapshots at 300 clients (0.21% in the worst run); the graphs suggest that this difference grows with the number of clients. For clients dropped (H3) we cannot reject the null hypothesis (<i>p</i> = 1.0): neither server dropped a client up to 300, and the client VMs, not the servers, limited the test, so neither server’s maximum capacity was reached. For a Godot developer, the results suggest that ENet is enough when a few milliseconds of ping matter more than an occasional lost snapshot and the client count stays below about 160, and that a custom server pays off when every snapshot matters at high client counts, at the cost of building what ENet gives for free.
+This study compared Godot’s built-in ENet dedicated server with a custom C++ UDP server for the same multiplayer game, NodeStrike. Both were run on Google Cloud with up to 300 scripted Godot clients, in a ladder that adds clients step by step (8 runs per server) and in 20-minute holds (8 runs per server and target), measuring ping, snapshot gaps and clients dropped.
+
+For latency (H1) we can reject the null hypothesis at every load, but ENet’s ping was 0.5–2.2 ms lower, a difference that is real but small, so the results suggest that the C++ server does not have lower ping.
+
+For packet gaps (H2) we can reject the null hypothesis at 180 clients and above, also after a Bonferroni correction; at 10–150 clients the difference was small (0.6 against 6.5 gaps per run) and does not survive the correction, so the evidence there is weak. The C++ server kept almost every snapshot, while ENet’s gaps reached the thousands per run above about 160 clients, a median of 0.16% of its snapshots at 300 clients (0.21% in the worst run); the graphs suggest that this difference grows with the number of clients.
+
+For clients dropped (H3) we cannot reject the null hypothesis (<i>p</i> = 1.0): neither server dropped a client up to 300, and the client VMs, not the servers, limited the test, so neither server’s maximum capacity was reached.
+
+For a Godot developer, the results suggest that ENet is enough when a few milliseconds of ping matter more than an occasional lost snapshot and the client count stays below about 160, and that a custom server pays off when every snapshot matters at high client counts, at the cost of building what ENet gives for free.
 
 ### References {#paper-references}
 

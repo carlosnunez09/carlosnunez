@@ -1,3 +1,53 @@
+/*
+ * [INPUT]: Editorial theme tokens and NodeStrike post markup.
+ * [OUTPUT]: Reading guide, prose, tables and chart styles.
+ * [POS]: Hugo extended stylesheet for the NodeStrike paper.
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
+.editorial-post .post-content:has(.paper-guide) > :is(p, ul, ol, blockquote),
+.editorial-post .post-content .paper-guide p {
+  font: 1.125rem/1.7 system-ui, sans-serif;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.editorial-post .post-content .paper-guide {
+  border-block: 1px solid var(--border);
+  padding: 1.25rem 0;
+  margin-bottom: 2rem;
+}
+.paper-guide > strong { color: var(--primary); }
+.editorial-post .post-content .paper-guide p { margin: .65rem 0; }
+.paper-guide nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.editorial-post .post-content .paper-guide nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  font-size: .875rem;
+  border: 1px solid var(--border);
+  box-shadow: none;
+  text-decoration: none;
+}
+.editorial-post .post-content .paper-guide nav a:first-child {
+  background: var(--primary);
+  color: var(--theme);
+}
+.paper-guide nav a:is(:hover, :focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.post-content #final-results ~ h3 {
+  margin: 2.5rem 0 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.post-content #final-results ~ h4 { font-size: 1.05rem; line-height: 1.5; }
+.post-content #final-results ~ .paper-table-figure table {
+  font: .95rem/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.post-content #final-results ~ .paper-table-figure tbody tr:nth-child(even) { background: var(--ui-hover); }
+
 /* Full text of the NodeStrike paper in the NodeStrike Execution post. */
 
 /* Diagrams exported from the paper PDF as transparent SVGs (black on transparent). */
