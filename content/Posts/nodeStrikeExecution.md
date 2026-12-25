@@ -658,7 +658,7 @@ Both tests combine 8 complete runs per backend. For the ladder, each of the 292 
 
 {{< paperchart id="extra:pingdiff" >}}
 
-*Extra chart, not in the PDF. The gap between the two ping lines of Fig. 23, one bar per client count. ENet was lower at the start and at almost every count above 90. Between about 30 and 90 clients the C++ server was lower, by about half a millisecond on average. This describes the ladder means; it was not tested.*
+*Extra chart, not in the PDF. The gap between the two ping lines of Fig. 23, one bar per client count. ENet was lower at the start and at almost every count above 90. Between 30 and 90 clients the C++ server was lower at 44 of 61 counts, by about half a millisecond on average. That is small next to the spread between runs, about 6 ms from the lowest to the highest at one count, and this range was not tested on its own. The tests in <a href="#sec-tests">Section X</a> compare whole load ranges.*
 
 <div id="fig-24" class="paper-anchor"></div>
 
