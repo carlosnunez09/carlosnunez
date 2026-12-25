@@ -1,0 +1,5 @@
+{{- /* A whole tool in a post: {{< tool "netcode" >}}. Names are the ids listed in content/tools/_index.md. */ -}}
+{{- $id := .Get 0 -}}
+{{- $found := where (site.GetPage "/tools").Params.tools "id" $id -}}
+{{- if not $found }}{{ errorf "tool shortcode in %s: no tool with id %q in content/tools/_index.md" .Position $id }}{{ end -}}
+{{- with index $found 0 }}{{ partial "totem.html" (dict "tool" .id "label" .title "room" .room) }}{{ end -}}

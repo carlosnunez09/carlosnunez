@@ -1,17 +1,13 @@
 ---
-title: "Message Sent!"
+title: "Message sent"
 url: "/contact/thanks/"
-layout: "page"
+layout: "contact"
 hidden: true
 ShowToc: false
 ShowBreadCrumbs: false
 ---
 
-<div class="confirmation-message">
-  <div class="confirmation-icon">✓</div>
-  <h2>Thanks for reaching out!</h2>
-  <p>Your message has been sent successfully. I'll get back to you as soon as possible.</p>
-  <a href="/" class="button confirmation-button">
-    <span class="button-inner">← Back to Home</span>
-  </a>
-</div>
+{{< rawhtml >}}
+<p>Thanks for reaching out! I'll get back to you as soon as possible.</p>
+<p><a class="pixel-button" href="/">Back to home</a></p>
+{{< /rawhtml >}}

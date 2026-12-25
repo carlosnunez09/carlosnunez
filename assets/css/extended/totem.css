@@ -1,0 +1,58 @@
+/* Totem tools: colours and placeholders. The tools themselves are Svelte components in totem/, each in its own
+   shadow root, so these variables are the only styles that reach them.
+   Signal colours appear only on instruments; the rest of the site stays neutral. */
+:root {
+    --tt-font: var(--font-dm);
+    --tt-gap: 8px;
+}
+.dark {
+    --tt-ink: var(--theme);
+    --tt-panel: #1f1f1f;
+    --tt-line: #3f3f42;
+    --tt-muted: #939397;
+    --tt-paper: #ece9e6;
+    --tt-blue: #7aa8ff;
+    --tt-green: #7fd069;
+    --tt-red: #ff6b63;
+    --tt-pink: #f08ccc;
+    --tt-cpp: #6495f0; /* the two servers in every NodeStrike chart, checked for colour blindness */
+    --tt-enet: #dd7f3a;
+}
+/* Totem's artwork is drawn for black glass. Light mode flips lightness and keeps the hue, so these are the values
+   that land on white (#ffffff), #e0e0e0, #c9c9ce, #5f6368, #1a1a1a and AA-contrast signal colours after the flip.
+   --tt-panel must match the panel colour baked into the artwork (scripts/build-totem.mjs), or the knobs show a patch. */
+body:not(.dark) {
+    --tt-ink: #000000;
+    --tt-panel: #1f1f1f;
+    --tt-line: #35353a;
+    --tt-muted: #999da2;
+    --tt-paper: #e5e5e5;
+    --tt-blue: #76a6ff;
+    --tt-green: #5bb671;
+    --tt-red: #ff8680;
+    --tt-pink: #fe88d4;
+    --tt-cpp: #71a7ff; /* lands on #2c62ba */
+    --tt-enet: #ea8a50; /* lands on #b4541a */
+}
+body:not(.dark) .tt { filter: invert(1) hue-rotate(180deg); }
+
+.tt { display: block; min-width: 0; }
+.tt:not([data-ready]) { min-height: var(--tt-room, 0); }
+.tt[data-failed]::after { content: "This tool could not load. Try reloading the page."; color: var(--tt-muted); }
+.post-content .tt { margin: 1.8em 0; }
+.post-content .tt[data-tt="component"] + .tt[data-tt="component"] { margin-top: 0; }
+
+/* ---- /tools/ ---- */
+.tools-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.tools-heading .tt { flex: 0 0 64px; }
+@media (max-width: 699px) { .tools-heading .tt { display: none; } } /* nothing to enlarge on a phone */
+.tools-bar { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 8px; font-size: var(--fs-note); }
+.tools-bar a, .tools-credit a { color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.tools-bar a:hover, .tools-credit a:hover { text-decoration-color: currentColor; }
+.tools-item { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); scroll-margin-top: 8px; }
+.tools-item h2 { font-size: var(--fs-h2); font-weight: 400; line-height: 1.35; }
+.tools-item > p { margin: 8px 0 20px; color: var(--secondary); text-wrap: pretty; }
+.tools-credit { margin: 40px 0 8px; color: var(--secondary); }
+/* The consoles were laid out for a full-width page, so this page is as wide as the header. */
+.main:has(.tools-index--wide) { max-width: calc(var(--nav-width) + var(--gap) * 2); }
+.tools-index--wide { max-width: none; }

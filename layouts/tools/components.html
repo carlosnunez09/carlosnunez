@@ -1,0 +1,11 @@
+{{- define "main" }}
+<div class="posts-index tools-index">
+  <header class="posts-index__header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ "tools/" | relURL }}">Tools</a></nav>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="posts-index__intro">{{ . }}</p>{{ end }}
+  </header>
+  {{ partial "totem.html" (dict "tool" "catalog" "label" .Title "room" "2400px") }}
+  <p class="tools-credit">Components from <a href="https://totem.iltim.as/">TOTEMui</a> by Iltimas Doha, MIT licensed.</p>
+</div>
+{{- end }}

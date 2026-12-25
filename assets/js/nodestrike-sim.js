@@ -44,8 +44,8 @@
     function palette() {
       const dark = document.documentElement.classList.contains('dark') || document.body.classList.contains('dark');
       return dark
-        ? { dark, text: '#ddd', grid: '#ffffff20', axis: '#ffffff40', blue: '#6aafff', orange: '#ffb16b', ref: '#9a9a9a', red: '#ff6b6b' }
-        : { dark, text: '#333', grid: '#00000018', axis: '#00000040', blue: '#1967b3', orange: '#b94f0c', ref: '#8a8a8a', red: '#c62828' };
+        ? { dark, text: '#ddd', grid: '#ffffff20', axis: '#ffffff40', blue: '#6495f0', orange: '#dd7f3a', ref: '#9a9a9a', red: '#ff6b6b' }
+        : { dark, text: '#333', grid: '#00000018', axis: '#00000040', blue: '#2c62ba', orange: '#b4541a', ref: '#8a8a8a', red: '#c62828' };
     }
     function applyTheme() {
       pal = palette();
@@ -180,7 +180,9 @@
       g.clearRect(0, 0, r.width, r.height);
       return { g, w: r.width, h: r.height };
     }
-    const font = (px, bold) => `${bold ? '700 ' : ''}${px}px ${getComputedStyle(root).fontFamily}`;
+    const font = () => `11px ${getComputedStyle(root).fontFamily}`;   // Departure Mono is only sharp at multiples of 11px
+    // A square of `size` centred on x, y, snapped to whole screen pixels.
+    const square = (g, x, y, size) => { const d = dpr(), px = v => Math.round(v * d) / d; g.fillRect(px(x - size / 2), px(y - size / 2), px(size), px(size)); };
 
     function drawGrid(alpha) {
       const { g, w, h } = fit(cGrid), cell = w / GRID, n = st.n, color = col();
@@ -194,23 +196,21 @@
       g.strokeStyle = pal.grid; g.lineWidth = 1; g.beginPath();
       for (let i = 1; i < GRID; i++) { g.moveTo(i * cell, 0); g.lineTo(i * cell, h); g.moveTo(0, i * cell); g.lineTo(w, i * cell); }
       g.stroke();
-      const r = Math.max(1.3, cell * 0.085), hv = st.hover;
-      g.fillStyle = color; g.beginPath();
+      const size = Math.max(3, Math.round(cell * 0.18)), hv = st.hover;
+      g.fillStyle = color;
       for (let i = 0; i < n; i++) {
         if (hv >= 0 && by[i] * GRID + bx[i] === hv) continue;
         const x = (px[i] + (bx[i] - px[i]) * alpha + 0.5 + jx[i]) * cell, y = (py[i] + (by[i] - py[i]) * alpha + 0.5 + jy[i]) * cell;
-        g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832);
+        square(g, x, y, size);
       }
-      g.fill();
       if (hv >= 0) {
         g.strokeStyle = pal.text; g.lineWidth = 2; g.strokeRect((hv % GRID) * cell + 1, ((hv / GRID) | 0) * cell + 1, cell - 2, cell - 2);
-        g.fillStyle = pal.text; g.beginPath();
+        g.fillStyle = pal.text;
         for (let i = 0; i < n; i++) {
           if (by[i] * GRID + bx[i] !== hv) continue;
           const x = (px[i] + (bx[i] - px[i]) * alpha + 0.5 + jx[i]) * cell, y = (py[i] + (by[i] - py[i]) * alpha + 0.5 + jy[i]) * cell;
-          g.moveTo(x + r * 1.6, y); g.arc(x, y, r * 1.6, 0, 6.2832);
+          square(g, x, y, size + 2);
         }
-        g.fill();
       }
     }
 
@@ -223,9 +223,9 @@
       g.stroke();
       // server box
       g.fillStyle = color; g.globalAlpha = 0.18; g.fillRect(sx - srvW / 2, 6, srvW, srvH); g.globalAlpha = 1;
-      g.strokeStyle = color; g.lineWidth = 2; g.setLineDash(st.server === 'enet' ? [5, 3] : []);
-      g.strokeRect(sx - srvW / 2, 6, srvW, srvH); g.setLineDash([]);
-      g.fillStyle = pal.text; g.font = font(11, true); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.strokeStyle = color; g.lineWidth = 1; g.setLineDash(st.server === 'enet' ? [4, 3] : []);
+      g.strokeRect(Math.round(sx - srvW / 2) + 0.5, 6.5, Math.round(srvW), srvH); g.setLineDash([]);
+      g.fillStyle = pal.text; g.font = font(); g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(st.server === 'cpp' ? 'C++ server' : 'ENet server', sx, 6 + srvH / 2);
       // clients
       for (let c = 0; c < sampleCount; c++) {
@@ -236,13 +236,13 @@
       }
       // packets
       g.fillStyle = color;
-      const ps = Math.max(2.2, Math.min(3.6, slot * 0.2));
+      const ps = 3;
       for (let k = 0; k < POOL; k++) {
         const age = simNow - pT[k]; if (age < 0 || age > FLIGHT + FADE) continue;
         const c = pC[k], x2 = cx(c);
         if (age < FLIGHT) {
           const f = age / FLIGHT, x = sx + (x2 - sx) * f, y = sy + (cy - 6 - sy) * f;
-          g.fillRect(x - ps / 2, y - ps / 2, ps, ps);
+          square(g, x, y, ps);
         } else if (pDrop[k]) {
           const a = 1 - (age - FLIGHT) / FADE, s = Math.max(4, cw * 0.55);
           g.globalAlpha = a; g.strokeStyle = pal.red; g.lineWidth = 2; g.beginPath();
@@ -250,13 +250,13 @@
           g.stroke(); g.globalAlpha = 1;
         }
       }
-      g.fillStyle = pal.text; g.font = font(10); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillStyle = pal.text; g.font = font(); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
       g.fillText(sampleCount < st.n ? `${sampleCount} of ${st.n} clients shown` : `all ${st.n} client${st.n > 1 ? 's' : ''} shown`, w / 2, h - 1);
     }
 
     function drawStrip(frac) {
       const { g, w, h } = fit(cStrip), times = stepTimes(st.n, st.server), color = col(), alphas = [0.55, 0.4, 0.7, 0.95];
-      const top = 6, bh = h - 12;
+      const top = 15, bh = h - 19;
       let x = 0, active = 4;
       times.forEach((ms, i) => {
         const sw = ms / 50 * w;
@@ -268,12 +268,12 @@
           for (let k = -bh; k < sw; k += 6) { g.moveTo(x + k, top + bh); g.lineTo(x + k + bh, top); }
           g.stroke(); g.restore();
         }
-        if (sw >= 12) { g.fillStyle = i < 4 ? (pal.dark ? '#111' : '#fff') : pal.text; g.font = font(11, true); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), x + sw / 2, top + bh / 2); }
+        if (sw >= 12) { g.fillStyle = i < 4 ? (pal.dark ? '#111' : '#fff') : pal.text; g.font = font(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), x + sw / 2, top + bh / 2); }
         x += sw;
       });
-      g.strokeStyle = pal.text; g.lineWidth = 2; g.beginPath(); g.moveTo(frac * w, 1); g.lineTo(frac * w, h - 1); g.stroke();
+      g.strokeStyle = pal.text; g.lineWidth = 2; g.beginPath(); g.moveTo(frac * w, top - 4); g.lineTo(frac * w, h - 1); g.stroke();
       g.strokeStyle = pal.axis; g.lineWidth = 1; g.strokeRect(0.5, top - 0.5, w - 1, bh + 1);
-      g.fillStyle = pal.text; g.font = font(10); g.textAlign = 'right'; g.textBaseline = 'top'; g.fillText('50 ms', w - 2, 0);
+      g.fillStyle = pal.text; g.font = font(); g.textAlign = 'right'; g.textBaseline = 'top'; g.fillText('50 ms', w - 2, 0);
       void active;
     }
 
@@ -290,10 +290,10 @@
     };
 
     function drawChart(canvas, metric, title, liveVal) {
-      const { g, w, h } = fit(canvas), m = { l: 38, r: 10, t: 22, b: 28 }, pw = w - m.l - m.r, ph = h - m.t - m.b;
+      const { g, w, h } = fit(canvas), m = { l: 38, r: 10, t: 22, b: 34 }, pw = w - m.l - m.r, ph = h - m.t - m.b;
       const [y0, y1] = ranges[metric], X = n => m.l + n / MAX_N * pw, Y = v => m.t + ph - (v - y0) / (y1 - y0) * ph;
-      g.font = font(11); g.fillStyle = pal.text;
-      g.textAlign = 'left'; g.textBaseline = 'top'; g.font = font(12, true); g.fillText(title, 2, 2); g.font = font(11);
+      g.font = font(); g.fillStyle = pal.text;
+      g.textAlign = 'left'; g.textBaseline = 'top'; g.font = font(); g.fillText(title, 2, 2); g.font = font();
       g.strokeStyle = pal.grid; g.lineWidth = 1; g.textAlign = 'right'; g.textBaseline = 'middle';
       const yt = niceMax((y1 - y0) / 3);
       g.beginPath();
@@ -301,8 +301,8 @@
       g.stroke();
       for (let v = Math.ceil(y0 / yt) * yt; v <= y1 + 1e-9; v += yt) g.fillText(String(Math.round(v * 10) / 10), m.l - 5, Y(v));
       g.textAlign = 'center'; g.textBaseline = 'top';
-      for (let n = 0; n <= MAX_N; n += 100) g.fillText(String(n), X(n), m.t + ph + 5);
-      g.fillText('clients', m.l + pw / 2, m.t + ph + 15);
+      for (let n = 0; n <= MAX_N; n += 100) g.fillText(String(n), X(n), m.t + ph + 9);
+      g.fillText('clients', m.l + pw / 2, m.t + ph + 21);
       g.strokeStyle = pal.axis; g.strokeRect(m.l + 0.5, m.t + 0.5, pw, ph);
       for (const srv of ['cpp', 'enet']) {
         const s = series[srv], c = srv === 'cpp' ? pal.blue : pal.orange;
@@ -312,13 +312,13 @@
         if (st.ladderMax >= 10) { g.globalAlpha = 1; g.lineWidth = 2.4; path(st.ladderMax); g.stroke(); }
         g.setLineDash([]); g.globalAlpha = 1;
         const mv = mean(srv, metric, st.n);
-        g.fillStyle = c; g.beginPath(); g.arc(X(Math.min(st.n, 299)), Y(mv), 3.5, 0, 6.2832); g.fill();
-        if (srv === st.server) { g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.arc(X(Math.min(st.n, 299)), Y(Math.min(y1, Math.max(y0, liveVal))), 6, 0, 6.2832); g.stroke(); }
+        g.fillStyle = c; square(g, X(Math.min(st.n, 299)), Y(mv), 7);
+        if (srv === st.server) { g.strokeStyle = c; g.lineWidth = 2; g.strokeRect(Math.round(X(Math.min(st.n, 299))) - 6, Math.round(Y(Math.min(y1, Math.max(y0, liveVal)))) - 6, 12, 12); }
       }
       g.strokeStyle = pal.text; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(st.n), m.t); g.lineTo(X(st.n), m.t + ph); g.stroke(); g.setLineDash([]);
       if (metric === 'gaps') {
         g.strokeStyle = pal.ref; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(X(160), m.t); g.lineTo(X(160), m.t + ph); g.stroke(); g.setLineDash([]);
-        g.fillStyle = pal.text; g.font = font(10); g.textAlign = 'right'; g.textBaseline = 'top'; g.fillText('ENet gaps rise above ~160', X(160) - 3, m.t + 3);
+        g.fillStyle = pal.text; g.font = font(); g.textAlign = 'right'; g.textBaseline = 'top'; g.fillText(X(160) - m.l > 180 ? 'ENet gaps rise above ~160' : 'ENet gaps rise', X(160) - 5, m.t + 4);
       }
     }
 

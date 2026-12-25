@@ -6,8 +6,8 @@
 <path d="M410 239H432V27H410" marker-end="url(#f13-a)"/>
 <path d="M84 10Q78 10 78 17V96Q78 107 72 107Q78 107 78 118V197Q78 204 84 204"/>
 </g>
-<g stroke="currentColor" fill="var(--dg-1)" fill-opacity="0.16"><rect x="90" y="10" width="320" height="34" rx="4"/><rect x="90" y="60" width="320" height="46" rx="4"/><rect x="90" y="122" width="320" height="34" rx="4"/><rect x="90" y="172" width="320" height="34" rx="4"/></g>
-<rect x="90" y="222" width="320" height="34" rx="4" fill="var(--dg-fill)" stroke="currentColor"/>
+<g stroke="currentColor" fill="var(--dg-fill, #f2f2f2)"><rect x="90" y="10" width="320" height="34"/><rect x="90" y="60" width="320" height="46"/><rect x="90" y="122" width="320" height="34"/><rect x="90" y="172" width="320" height="34"/></g>
+<rect x="90" y="222" width="320" height="34" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor"/>
 <text x="250" y="31">1. Receive. Read what each client sent.</text>
 <text x="250" y="80">2. Drop and update.</text><text x="250" y="96" font-size="10">Drop silent clients and update the player table.</text>
 <text x="250" y="143">3. Snapshot. Write down where everyone is.</text>

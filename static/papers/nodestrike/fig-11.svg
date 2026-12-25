@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 899 537">
 <defs><marker id="f11-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L8 4 L0 7 Z" fill="currentColor"/></marker></defs>
 <g font-family="'Departure Mono', ui-monospace, monospace" fill="currentColor" font-size="12" text-anchor="middle">
-<text x="250" y="20" font-size="13" text-decoration="underline">Player (bot)</text>
-<text x="640" y="20" font-size="13" text-decoration="underline">Server</text>
+<rect x="199" y="10" width="101" height="13" fill="currentColor"/><text x="202" y="20" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">PLAYER (BOT)</text>
+<rect x="613" y="10" width="53" height="13" fill="currentColor"/><text x="616" y="20" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">SERVER</text>
 <g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M250 34V512"/><path d="M640 34V512"/></g>
 <g stroke="currentColor" fill="none" stroke-width="1.2" marker-end="url(#f11-a)">
 <path d="M250 86L640 104"/><path d="M640 136L250 152"/><path d="M250 208L640 224"/><path d="M640 246L250 264"/><path d="M250 318L640 334"/><path d="M640 384L492 390" stroke-dasharray="6 4"/><path d="M640 420L250 436"/>
@@ -13,7 +13,7 @@
 <text x="445" y="240">TICK 6: snapshot of every player</text>
 <text x="445" y="312">STATE: position (4, 5)</text>
 <text x="565" y="376">TICK 7</text>
-<text x="475" y="394" text-anchor="end" text-decoration="underline">lost</text>
+<rect x="438" y="384" width="37" height="13" fill="currentColor"/><text x="441" y="394" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">LOST</text>
 <text x="445" y="414">TICK 8</text>
 <g stroke="currentColor" fill="none" stroke-width="1.2"><path d="M214 210V262" marker-start="url(#f11-a)" marker-end="url(#f11-a)"/></g>
 <text x="200" y="233" text-anchor="end">ping: last STATE</text>

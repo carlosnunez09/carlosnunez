@@ -22,8 +22,31 @@
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
+/* Departure Mono is drawn on an 11-unit grid, so it is only sharp when 11 font pixels land on whole screen pixels.
+   These sizes do that on common screens. Labels always pair --fs-label with --ls-label. */
+:root {
+  --fs-label: 11px;
+  --ls-label: 1px;
+  --fs-note: 14.667px; /* long captions */
+  --fs-text: 16.5px;
+  --fs-h2: 22px;
+  --fs-h1: 33px;
+}
+/* 150% Windows scaling. */
+@media (min-resolution: 1.4dppx) and (max-resolution: 1.6dppx) {
+  :root { --fs-text: 14.667px; --fs-h1: 29.333px; }
+}
+/* Phones, most of them 3x. */
+@media (max-width: 600px) {
+  :root { --fs-note: 11px; --fs-text: 14.667px; --fs-h2: 18.333px; --fs-h1: 25.667px; }
+}
+
+/* The font has one weight; faked bold smears its pixels. Emphasis uses --pixel-bold, a second strike half a pixel over. */
+html { font-synthesis-weight: none; --pixel-bold: 0.0455em 0 currentColor; }
+
 body {
   font-family: var(--font-sans);
+  font-size: var(--fs-text);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -39,4 +62,5 @@ code, kbd, samp, pre { font-family: var(--font-mono); }
   font-display: swap;
   font-weight: 400;
   src: url(/fonts/departure-mono-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0-A8, U+AA-FFFF; /* its (c) sign is unreadable at footer size, so that one falls back */
 }

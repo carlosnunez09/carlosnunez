@@ -1,0 +1,5 @@
+{{- /* One Totem placeholder. Context: dict "tool" name, "props" dict, "room" CSS height to hold while it loads, "label" text. */ -}}
+<div class="tt" data-tt="{{ .tool }}"{{ with .room }} style="--tt-room:{{ . | safeCSS }}"{{ end }}{{ with .label }} role="group" aria-label="{{ . }}"{{ end }}>
+  <noscript>This tool needs JavaScript.</noscript>
+  {{- with .props }}<script type="application/json">{{ . | jsonify | safeJS }}</script>{{ end -}}
+</div>

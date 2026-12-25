@@ -1,0 +1,24 @@
+{{- define "main" }}
+<div class="posts-index tools-index">
+  <header class="posts-index__header">
+    <div class="tools-heading">
+      <h1>{{ .Title }}</h1>
+      {{ partial "totem.html" (dict "tool" "size" "room" "28px") }}
+    </div>
+    {{- with .Description }}<p class="posts-index__intro">{{ . }}</p>{{ end }}
+  </header>
+  {{- $tools := .Params.tools }}
+  <nav class="tools-bar" aria-label="Tools">
+    {{- range $tools }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
+    {{- range slice "components" "examples" }}{{ with site.GetPage (print "/tools/" .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+  </nav>
+  {{- range $tools }}
+  <section class="tools-item" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+    <h2 id="{{ .id }}-title">{{ .title }}</h2>
+    <p>{{ .text }}</p>
+    {{ partial "totem.html" (dict "tool" .id "label" .title "room" .room) }}
+  </section>
+  {{- end }}
+  <p class="tools-credit">Built with <a href="https://totem.iltim.as/">TOTEMui</a> by Iltimas Doha. See every <a href="{{ "tools/components/" | relURL }}">component</a> and <a href="{{ "tools/examples/" | relURL }}">example</a>.</p>
+</div>
+{{- end }}

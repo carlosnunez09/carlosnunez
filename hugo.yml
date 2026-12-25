@@ -133,6 +133,14 @@ params:
     keys: ["title", "permalink", "summary", "content"]
 menu:
   main:
+    - identifier: posts
+      name: ./Posts
+      url: /posts/
+      weight: 5
+    - identifier: tools
+      name: ./Tools
+      url: /tools/
+      weight: 7
     - identifier: categories
       name: ./categories
       url: /categories/

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 206">
+<defs><marker id="flow-match-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="'Departure Mono', ui-monospace, monospace" font-size="11" fill="currentColor">
+<rect x="0.5" y="24.5" width="150" height="56" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor"/><text x="75" y="56" text-anchor="middle" fill="currentColor">Godot client</text>
+<rect x="300.5" y="24.5" width="160" height="56" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor"/><text x="380" y="48" text-anchor="middle" fill="currentColor">Python server</text><text x="380" y="64" text-anchor="middle" fill="currentColor">(HTTP API)</text>
+<rect x="609.5" y="24.5" width="150" height="56" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor"/><text x="684" y="48" text-anchor="middle" fill="currentColor">Godot instance</text><text x="684" y="64" text-anchor="middle" fill="currentColor">manager</text>
+<rect x="609.5" y="149.5" width="150" height="56" fill="var(--dg-2, #b4541a)" fill-opacity="0.18" stroke="currentColor"/><text x="684" y="173" text-anchor="middle" fill="currentColor">Godot server</text><text x="684" y="189" text-anchor="middle" fill="currentColor">instance</text>
+<path d="M151.5 42.5 L299.5 42.5" fill="none" stroke="currentColor" marker-end="url(#flow-match-a)"/>
+<text x="225" y="34" text-anchor="middle" fill="currentColor">asks for a port</text>
+<path d="M300.5 62.5 L152.5 62.5" fill="none" stroke="currentColor" marker-end="url(#flow-match-a)"/>
+<text x="225" y="80" text-anchor="middle" fill="currentColor">returns the port</text>
+<path d="M461.5 52.5 L608.5 52.5" fill="none" stroke="currentColor" marker-end="url(#flow-match-a)"/>
+<path d="M684.5 81.5 L684.5 148.5" fill="none" stroke="currentColor" marker-end="url(#flow-match-a)"/>
+<text x="676" y="119" text-anchor="end" fill="currentColor">launches</text>
+<path d="M75.5 81.5 L75.5 177.5 L608.5 177.5" fill="none" stroke="currentColor" marker-end="url(#flow-match-a)"/>
+<text x="340" y="169" text-anchor="middle" fill="currentColor">game connection (ENet)</text>
+</g>
+</svg>

@@ -24,7 +24,29 @@ make dev
 Open http://localhost:1313. Stop the server with Ctrl+C.
 Setup installs the Hugo version pinned in `.hugo-version` into `.tools/hugo`.
 The PaperMod theme is included in this repository; no submodule setup is needed.
-Node.js is required to install the ASCII background dependency. Installation also applies the local fish-spacing and koi-marking adjustments to the pinned Asciify version; review `scripts/patch-asciify-ocean.cjs` when upgrading it. 
+Node.js is required for the ASCII background and the tools page. Installation also applies the local fish-spacing and koi-marking adjustments to the pinned Asciify version; review `scripts/patch-asciify-ocean.cjs` when upgrading it.
+
+### Tools and components
+
+The instruments at `/tools/` are Svelte components in `totem/`, built with
+[TOTEMui](https://totem.iltim.as/) (MIT). `npm install` compiles them into
+`static/totem/`, which git ignores. After an edit:
+
+```sh
+npm run totem         # once
+npm run totem:watch   # on every save, next to the dev server
+```
+
+Use them in any post:
+
+```md
+{{< tool "netcode" >}}
+{{< totem ui="Fader" label="GAIN" value=70 om="label value scale" >}}
+```
+
+`/tools/components/` shows all 44 components with a shortcode to copy, and
+`/tools/examples/` runs TOTEMui's own demos.
+
 ### Compare with production
 
 Development mode includes drafts. To preview with production settings and no drafts:

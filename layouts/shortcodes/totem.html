@@ -1,0 +1,11 @@
+{{- /* One Totem component in a post. See /tools/components/ for every name and a ready-made snippet.
+   {{< totem ui="Fader" label="GAIN" value=70 om="label value scale" >}}
+   live=true animates a readout with sample data. Lists and objects go in props as JSON: props=`{"samples":[3,5,4,8]}` */ -}}
+{{- $ui := .Get "ui" -}}
+{{- if not $ui }}{{ errorf "totem shortcode in %s needs ui=\"ComponentName\"" .Position }}{{ end -}}
+{{- $props := dict -}}
+{{- range $name, $value := .Params }}{{ if not (in (slice "props" "om") $name) }}{{ $props = merge $props (dict $name $value) }}{{ end }}{{ end -}}
+{{- /* om can come twice: as words, and as an object inside props for extras that need data. Keep both. */ -}}
+{{- with .Get "om" }}{{ $props = merge $props (dict "on" .) }}{{ end -}}
+{{- with .Get "props" }}{{ $props = merge $props (. | transform.Unmarshal) }}{{ end -}}
+{{- partial "totem.html" (dict "tool" "component" "props" $props "room" "40px") -}}
