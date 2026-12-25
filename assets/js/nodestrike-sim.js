@@ -44,8 +44,8 @@
     function palette() {
       const dark = document.documentElement.classList.contains('dark') || document.body.classList.contains('dark');
       return dark
-        ? { dark, text: '#ddd', grid: '#ffffff20', axis: '#ffffff40', blue: '#6aafff', orange: '#ffb16b', ref: '#9a9a9a', red: '#ff6b6b' }
-        : { dark, text: '#333', grid: '#00000018', axis: '#00000040', blue: '#1967b3', orange: '#b94f0c', ref: '#8a8a8a', red: '#c62828' };
+        ? { dark, text: '#ddd', grid: '#ffffff20', axis: '#ffffff40', blue: '#6495f0', orange: '#dd7f3a', ref: '#9a9a9a', red: '#ff6b6b' }
+        : { dark, text: '#333', grid: '#00000018', axis: '#00000040', blue: '#2c62ba', orange: '#b4541a', ref: '#8a8a8a', red: '#c62828' };
     }
     function applyTheme() {
       pal = palette();

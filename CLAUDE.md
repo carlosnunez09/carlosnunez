@@ -79,11 +79,11 @@ use the site's neutral palette, and hide blog metadata and breadcrumbs on this p
 
 ### Look and type (whole site)
 Neutral, monochrome, square corners, 1px lines. Signal colours (blue, green, red, pink) appear only inside instruments:
-the Totem tools and the NodeStrike simulator.
-- **Fonts**: Departure Mono is the site-wide text face, JetBrains Mono is for code only. Both are self-hosted in `static/fonts/`; `@font-face` rules and the `--font-*` variables live in `assets/css/extended/fonts.css`. No Google Fonts or CDN fonts. The paper's Times-like figures are left alone.
+the Totem tools, the NodeStrike simulator and the paper's figures.
+- **Fonts**: Departure Mono is the site-wide text face, JetBrains Mono is for code only. Both are self-hosted in `static/fonts/`; `@font-face` rules and the `--font-*` variables live in `assets/css/extended/fonts.css`. No Google Fonts or CDN fonts.
 - **Sizes**: Departure Mono is drawn on an 11-unit grid and only looks sharp at sizes that land on whole screen pixels. Use the variables in `fonts.css` (`--fs-label` with `--ls-label`, `--fs-note`, `--fs-text`, `--fs-h2`, `--fs-h1`), never a new number. They already adapt to 150% scaling and phones.
 - **Emphasis**: the font has one weight, and faked bold smears it. Use `text-shadow: var(--pixel-bold)`; `font-synthesis-weight` is off.
-- **Colours**: `assets/css/extended/custom.css` (page #fff / #161616). Charts in `paperchart.js` and `graphs.js` use #161616 as the dark background.
+- **Colours**: `assets/css/extended/custom.css` (page #fff / #161616). Charts in `graphs.js` use #161616 as the dark background.
 - **Buttons**: `.pixel-button`, also used by the contact form and the 404 page (`layouts/404.html`).
 
 ### Reading Experience (posts)
@@ -101,6 +101,14 @@ Instruments built with TOTEMui (`@totemui/svelte`, MIT, https://totem.iltim.as/)
 - **In a post**: `{{< tool "netcode" >}}` for a whole tool, `{{< totem ui="Fader" label="GAIN" value=70 om="label value scale" >}}` for one component. Every card on `/tools/components/` copies its shortcode.
 - **Add a tool**: a component in `totem/tools/`, a line in the `tools` map in `totem/totem.js`, and an entry in `content/tools/_index.md`.
 - `site.Data` cannot be used in templates: `data/nodestrike/` holds an .xlsx file that Hugo cannot parse. That is why the lists live in front matter.
+
+### The NodeStrike paper's figures
+- **Charts**: `{{< paperchart id="fig:ladder" >}}` draws a figure live from `static/data/nodestrike/*.json`. The code is in `totem/charts/` and is part of the Totem bundle, so run `npm run totem` after an edit. No Plotly.
+  - `data.js` holds one entry per line figure (panels, ranges, ticks). `Runs`, `Missed`, `Intervals` and `Tradeoff` are figures with their own component. All of them use `Frame.svelte` and draw whole pixels with `pixels.js`: one-pixel lines, checkerboard bands, square marks for C++ and diamonds for ENet.
+  - The `extra:` ids are charts that are not in the PDF. Their captions say so, and the paper's figure numbers stay as they are.
+  - Every figure needs a text description in `layouts/shortcodes/paperchart.html`.
+- **Colours**: C++ is blue and ENet is orange everywhere: `--tt-cpp` and `--tt-enet` in `totem.css`, `--dg-1` and `--dg-2` in `paper.css`, and the palette in `nodestrike-sim.js`. The pair passes a colour-blindness check in both themes, so change them together.
+- **Diagrams**: `{{< diagram id="fig-04" alt="..." >}}` inlines `static/papers/nodestrike/<id>.svg` inside an element with class `paper-diagram` and `style="--w:<viewBox width>px"`. Text is 11px, headings are inverted tabs, marks are square, colours come from `--dg-*`. `flow-*.svg` are the three flowcharts at the top of the post. Phones scroll wide diagrams sideways.
 
 ### ASCII Background Animation (Home Page)
 The homepage features an animated ASCII art background:

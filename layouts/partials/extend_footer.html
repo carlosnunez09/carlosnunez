@@ -3,13 +3,6 @@
   {{- $graphs := resources.Get "js/graphs.js" | minify | fingerprint -}}
   <script defer src="{{ $graphs.RelPermalink }}" integrity="{{ $graphs.Data.Integrity }}"></script>
 {{- end -}}
-{{- if .HasShortcode "paperchart" -}}
-  {{- if not (.HasShortcode "graph") }}
-  <script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
-  {{- end -}}
-  {{- $paperchart := resources.Get "js/paperchart.js" | minify | fingerprint -}}
-  <script defer src="{{ $paperchart.RelPermalink }}" integrity="{{ $paperchart.Data.Integrity }}"></script>
-{{- end -}}
 {{- if .HasShortcode "nodestrike-sim" -}}
   {{- $nssim := resources.Get "js/nodestrike-sim.js" | minify | fingerprint -}}
   <script defer src="{{ $nssim.RelPermalink }}" integrity="{{ $nssim.Data.Integrity }}"></script>
@@ -33,6 +26,6 @@
   <script defer src="{{ $toc.RelPermalink }}" integrity="{{ $toc.Data.Integrity }}"></script>
 {{- end -}}
 
-{{- if or (eq .Type "tools") (eq .Kind "404") (.HasShortcode "totem") (.HasShortcode "tool") }}
+{{- if or (eq .Type "tools") (eq .Kind "404") (.HasShortcode "totem") (.HasShortcode "tool") (.HasShortcode "paperchart") }}
   <script type="module" src="{{ "totem/totem.js" | relURL }}"></script>
 {{- end -}}

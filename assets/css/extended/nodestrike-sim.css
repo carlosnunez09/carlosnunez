@@ -1,8 +1,8 @@
 /* NodeStrike simulator (shortcode "nodestrike-sim", drawn by assets/js/nodestrike-sim.js), in the look of the Totem
    instruments: 1px frames, square corners, inverted title tabs, 11px labels.
-   The script sets --ns-blue, --ns-orange, --ns-red and --ns-text on the figure from the same palette as paperchart.js. */
+   The script sets --ns-blue, --ns-orange, --ns-red and --ns-text on the figure in the colours of the paper's charts (totem.css). */
 .post-content .nssim {
-  --ns-blue: #1967b3; --ns-orange: #b94f0c; --ns-red: #c62828;
+  --ns-blue: #2c62ba; --ns-orange: #b4541a; --ns-red: #c62828;
   container-type: inline-size; position: relative;
   width: 100%; margin: 24px 0 12px; padding: 34px 14px 14px;
   border: 1px solid var(--ui-border);

@@ -15,6 +15,8 @@
     --tt-green: #7fd069;
     --tt-red: #ff6b63;
     --tt-pink: #f08ccc;
+    --tt-cpp: #6495f0; /* the two servers in every NodeStrike chart, checked for colour blindness */
+    --tt-enet: #dd7f3a;
 }
 /* Totem's artwork is drawn for black glass. Light mode flips lightness and keeps the hue, so these are the values
    that land on white (#ffffff), #e0e0e0, #c9c9ce, #5f6368, #1a1a1a and AA-contrast signal colours after the flip.
@@ -29,6 +31,8 @@ body:not(.dark) {
     --tt-green: #5bb671;
     --tt-red: #ff8680;
     --tt-pink: #fe88d4;
+    --tt-cpp: #71a7ff; /* lands on #2c62ba */
+    --tt-enet: #ea8a50; /* lands on #b4541a */
 }
 body:not(.dark) .tt { filter: invert(1) hue-rotate(180deg); }
 

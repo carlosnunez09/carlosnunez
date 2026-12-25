@@ -12,6 +12,7 @@ const tools = {
     size: () => import('./tools/Size.svelte'),
     catalog: () => import('./catalog/Catalog.svelte'),
     component: () => import('./catalog/Single.svelte'),
+    chart: () => import('./charts/Chart.svelte'), // the NodeStrike paper's figures, see layouts/shortcodes/paperchart.html
     // Totem's own demos (totem/examples/)
     console: () => import('./examples/landing/consoles/Consoles.svelte'),
     recipes: () => import('./examples/Recipes.svelte'),

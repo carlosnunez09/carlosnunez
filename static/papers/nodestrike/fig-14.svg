@@ -4,32 +4,32 @@
 <pattern id="f14-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="currentColor" stroke-width="1"/></pattern>
 </defs>
 <g font-family="'Departure Mono', ui-monospace, monospace" fill="currentColor" font-size="11">
-<text x="4" y="14" font-size="12.5" text-decoration="underline">A. One tick of the C++ server, 300 clients (one thread; illustrative timing)</text>
+<rect x="4" y="4" width="613" height="13" fill="currentColor"/><text x="7" y="14" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">A. ONE TICK OF THE C++ SERVER, 300 CLIENTS (ONE THREAD; ILLUSTRATIVE TIMING)</text>
 <g opacity="0.65" text-anchor="middle"><text x="110" y="36">0</text><text x="254" y="36">10</text><text x="398" y="36">20</text><text x="542" y="36">30</text><text x="686" y="36">40</text><text x="830" y="36">50</text></g>
 <text x="880" y="48" opacity="0.65">ms</text>
 <g stroke="currentColor" fill="none" stroke-opacity="0.65"><path d="M110 46H872" marker-end="url(#f14-a)"/><path d="M110 42V50M254 42V50M398 42V50M542 42V50M686 42V50M830 42V50"/></g>
-<text x="98" y="73" text-anchor="end" font-size="12" text-decoration="underline">work</text>
-<g stroke="currentColor"><rect x="110" y="56" width="43" height="28" fill="var(--dg-fill)"/><rect x="153" y="56" width="22" height="28" fill="var(--dg-fill)"/><rect x="175" y="56" width="29" height="28" fill="var(--dg-fill)"/><rect x="204" y="56" width="101" height="28" fill="currentColor" fill-opacity="0.22"/><rect x="305" y="56" width="525" height="28" fill="none"/></g>
+<rect x="61" y="63" width="37" height="13" fill="currentColor"/><text x="64" y="73" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">WORK</text>
+<g stroke="currentColor"><rect x="110" y="56" width="43" height="28" fill="var(--dg-fill, #f2f2f2)"/><rect x="153" y="56" width="22" height="28" fill="var(--dg-fill, #f2f2f2)"/><rect x="175" y="56" width="29" height="28" fill="var(--dg-fill, #f2f2f2)"/><rect x="204" y="56" width="101" height="28" fill="currentColor" fill-opacity="0.22"/><rect x="305" y="56" width="525" height="28" fill="none"/></g>
 <g text-anchor="middle" font-size="12"><text x="131" y="75">1</text><text x="164" y="75">2</text><text x="190" y="75">3</text><text x="255" y="75">4. Send</text><text x="567" y="75">5. Wait</text></g>
 <text x="110" y="104">1 Read: recvfrom() until empty.  2 Drop silent clients (&gt;5 s) and update the table.</text>
 <text x="110" y="118">3 Build: snapshot built once, 4 datagrams.</text>
 <text x="110" y="132">4 Send: 300 × 4 = 1,200 sendto() calls; player 300 is sent to last.</text>
 <text x="110" y="146">5 Wait: select() ≤5 ms, read as packets arrive.</text>
 <text x="98" y="170" text-anchor="end" font-size="12">receive</text><text x="98" y="184" text-anchor="end" font-size="12">buffer</text>
-<path d="M110 158L153 194L200 192L305 176L320 194H830V194H110Z" fill="var(--dg-fill)" stroke="none"/>
+<path d="M110 158L153 194L200 192L305 176L320 194H830V194H110Z" fill="var(--dg-fill, #f2f2f2)" stroke="none"/>
 <path d="M110 158L153 194L200 192L305 176L320 194H830" fill="none" stroke="currentColor" stroke-width="1.2"/>
 <path d="M110 197H830" stroke="currentColor"/>
 <text x="162" y="186" font-size="10.5">emptied</text>
 <text x="330" y="170">fills while sending (nothing is read), emptied again while waiting</text>
-<text x="4" y="224" font-size="12.5" text-decoration="underline">B. Overloaded tick: tick 2 starts late, tick 3 is back on time (did not occur in the runs)</text>
+<rect x="4" y="214" width="725" height="13" fill="currentColor"/><text x="7" y="224" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">B. OVERLOADED TICK: TICK 2 STARTS LATE, TICK 3 IS BACK ON TIME (DID NOT OCCUR IN THE RUNS)</text>
 <g opacity="0.65" text-anchor="middle"><text x="110" y="248">0 ms</text><text x="350" y="248">50 ms</text><text x="590" y="248">100 ms</text><text x="830" y="248">150 ms</text></g>
 <g stroke="currentColor" stroke-opacity="0.65"><path d="M110 254V260M350 254V260M590 254V260M830 254V260"/></g>
 <g stroke="currentColor"><rect x="110" y="266" width="240" height="28" fill="currentColor" fill-opacity="0.22"/><rect x="350" y="266" width="43" height="28" fill="url(#f14-h)"/><rect x="590" y="266" width="240" height="28" fill="none"/></g>
 <path d="M393 266H590V294H393" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>
-<g text-anchor="middle" font-size="12"><text x="230" y="285">tick 1: too much work</text><text x="491" y="285" text-decoration="underline">tick 2 late</text><text x="710" y="285">tick 3: back on time</text></g>
+<g text-anchor="middle" font-size="12"><text x="230" y="285">tick 1: too much work</text><rect x="445" y="275" width="93" height="13" fill="currentColor"/><text x="448" y="285" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">TICK 2 LATE</text><text x="710" y="285">tick 3: back on time</text></g>
 <g text-anchor="middle"><text x="350" y="312">50 ms: tick 1 not done yet</text><text x="710" y="312">server moves on to the next tick</text></g>
-<text x="4" y="338" font-size="12" text-decoration="underline">What happens:</text>
-<g fill="none" stroke="currentColor"><circle cx="118" cy="335" r="7"/><circle cx="364" cy="335" r="7"/></g>
+<rect x="4" y="328" width="101" height="13" fill="currentColor"/><text x="7" y="338" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">WHAT HAPPENS</text>
+<g fill="none" stroke="currentColor"><rect x="112.5" y="328.5" width="13" height="13" /><rect x="358.5" y="328.5" width="13" height="13" /></g>
 <g font-size="9" text-anchor="middle"><text x="118" y="338">1</text><text x="364" y="338">2</text></g>
 <text x="132" y="338">tick 2’s snapshot leaves late;</text>
 <text x="378" y="338">the receive buffer fills and client STATE messages can be dropped.</text>

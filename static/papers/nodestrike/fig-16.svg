@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 273">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 277">
 <defs><marker id="f16-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<text x="112.5" y="14.0" font-family="'Departure Mono', ui-monospace, monospace" font-size="12.5" text-anchor="middle" fill="currentColor" text-decoration="underline">Few clients</text>
-<text x="402.5" y="14.0" font-family="'Departure Mono', ui-monospace, monospace" font-size="12.5" text-anchor="middle" fill="currentColor" text-decoration="underline">Too many clients</text>
-<rect x="5.0" y="26.0" width="215.0" height="44.0" rx="4" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1" />
-<rect x="295.0" y="26.0" width="215.0" height="44.0" rx="4" fill="currentColor" stroke="currentColor" stroke-width="1" fill-opacity="0.13"/>
+<rect x="66" y="4" width="93" height="13" fill="currentColor"/><text x="69" y="14" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">FEW CLIENTS</text>
+<rect x="336" y="4" width="133" height="13" fill="currentColor"/><text x="339" y="14" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" letter-spacing="1" text-anchor="start" fill="var(--theme, #fff)">TOO MANY CLIENTS</text>
+<rect x="5.0" y="26.0" width="215.0" height="44.0" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor" stroke-width="1" />
+<rect x="295.0" y="26.0" width="215.0" height="44.0" fill="currentColor" stroke="currentColor" stroke-width="1" fill-opacity="0.13"/>
 <text x="112.5" y="52.0" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Snapshots are small</text>
 <text x="402.5" y="45.8" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Snapshots are big, and sent</text>
 <text x="402.5" y="58.2" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >to everyone</text>
 <line x1="112.5" y1="70.0" x2="112.5" y2="84.0" stroke="currentColor" stroke-width="1.3" marker-end="url(#f16-a)"/>
 <line x1="402.5" y1="70.0" x2="402.5" y2="84.0" stroke="currentColor" stroke-width="1.3" marker-end="url(#f16-a)"/>
-<rect x="5.0" y="84.0" width="215.0" height="44.0" rx="4" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1" />
-<rect x="295.0" y="84.0" width="215.0" height="44.0" rx="4" fill="currentColor" stroke="currentColor" stroke-width="1" fill-opacity="0.13"/>
+<rect x="5.0" y="84.0" width="215.0" height="44.0" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor" stroke-width="1" />
+<rect x="295.0" y="84.0" width="215.0" height="44.0" fill="currentColor" stroke="currentColor" stroke-width="1" fill-opacity="0.13"/>
 <text x="112.5" y="103.8" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Work finishes well</text>
 <text x="112.5" y="116.2" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >inside 50 ms</text>
 <text x="402.5" y="103.8" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Work per tick passes 50</text>
 <text x="402.5" y="116.2" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >ms, or a backlog builds</text>
 <line x1="112.5" y1="128.0" x2="112.5" y2="142.0" stroke="currentColor" stroke-width="1.3" marker-end="url(#f16-a)"/>
 <line x1="402.5" y1="128.0" x2="402.5" y2="142.0" stroke="currentColor" stroke-width="1.3" marker-end="url(#f16-a)"/>
-<rect x="5.0" y="142.0" width="215.0" height="44.0" rx="4" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1" />
-<rect x="295.0" y="142.0" width="215.0" height="44.0" rx="4" fill="currentColor" stroke="currentColor" stroke-width="1" fill-opacity="0.13"/>
+<rect x="5.0" y="142.0" width="215.0" height="44.0" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor" stroke-width="1" />
+<rect x="295.0" y="142.0" width="215.0" height="44.0" fill="currentColor" stroke="currentColor" stroke-width="1" fill-opacity="0.13"/>
 <text x="112.5" y="161.8" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Every client gets a snapshot</text>
 <text x="112.5" y="174.2" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >every tick</text>
 <text x="402.5" y="155.5" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Snapshots arrive late or are</text>
@@ -26,8 +26,8 @@
 <text x="402.5" y="180.5" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >snapshots per second down</text>
 <line x1="112.5" y1="186.0" x2="112.5" y2="200.0" stroke="currentColor" stroke-width="1.3" marker-end="url(#f16-a)"/>
 <line x1="402.5" y1="186.0" x2="402.5" y2="200.0" stroke="currentColor" stroke-width="1.3" marker-end="url(#f16-a)"/>
-<rect x="5.0" y="200.0" width="215.0" height="44.0" rx="4" fill="var(--dg-fill)" stroke="currentColor" stroke-width="2" />
-<rect x="295.0" y="200.0" width="215.0" height="44.0" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2" fill-opacity="0.13"/>
+<rect x="5.0" y="200.0" width="215.0" height="44.0" fill="var(--dg-fill, #f2f2f2)" stroke="currentColor" stroke-width="2" />
+<rect x="295.0" y="200.0" width="215.0" height="44.0" fill="currentColor" stroke="currentColor" stroke-width="2" fill-opacity="0.13"/>
 <text x="112.5" y="219.8" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Clients responding:</text>
 <text x="112.5" y="232.2" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >about 100%</text>
 <text x="402.5" y="219.8" font-family="'Departure Mono', ui-monospace, monospace" font-size="11" text-anchor="middle" fill="currentColor" >Some clients get nothing:</text>

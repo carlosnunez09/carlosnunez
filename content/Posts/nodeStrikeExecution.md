@@ -10,7 +10,6 @@ comments: false
 author: "Carlos Nunez"
 searchHidden: false
 disableShare: true
-mermaid: true
 math: true
 ---
 > **Update (December 2026):** The final paper is done. Jump to the [Simulator](#nodestrike-simulator), read the full text in [Final Results](#final-results), or download the [PDF](/papers/NodeStrike_Custom_UDP_vs_Godot_ENet.pdf).
@@ -25,29 +24,7 @@ Godot ships with its own high-level networking layer built on ENet. It covers sy
 
 {{< rawhtml >}}
 <figure class="article-figure">
-<div class="mermaid">
-flowchart LR
-    subgraph PeerA["Peer A (Godot)"]
-        A1["ENetMultiplayerPeer"]
-        A2["Game Logic"]
-    end
-    subgraph PeerB["Peer B (Godot)"]
-        B1["ENetMultiplayerPeer"]
-        B2["Game Logic"]
-    end
-    A1 -- "ENet: connect to B IP:port" --> B1
-    B1 -- "ENet: connect to A IP:port" --> A1
-    A2 -- "send input/state" --> A1
-    B2 -- "send input/state" --> B1
-    A1 -- "receive remote state" --> A2
-    B1 -- "receive remote state" --> B2
-
-    classDef godot fill:#8b5cf6,stroke:#6d28d9,color:#fff
-    classDef logic fill:#3b82f6,stroke:#1d4ed8,color:#fff
-
-    class A1,B1 godot
-    class A2,B2 logic
-</div>
+<div class="paper-diagram" style="--w:760px">{{< diagram id="flow-p2p" alt="Two Godot peers, each with game logic and an ENetMultiplayerPeer, connect to each other directly" >}}</div>
 <figcaption>Direct ENet connection between two Godot peers.</figcaption>
 </figure>
 {{< /rawhtml >}}
@@ -61,43 +38,7 @@ For online play a relay server resolves the routing problem:
 
 {{< rawhtml >}}
 <figure class="article-figure">
-<div class="mermaid">
-flowchart LR
-    subgraph PeerA["Peer A (Godot)"]
-        A1["ENetMultiplayerPeer"]
-        A2["Game Logic"]
-    end
-    subgraph PeerB["Peer B (Godot)"]
-        B1["ENetMultiplayerPeer"]
-        B2["Game Logic"]
-    end
-    subgraph Relay["Relay Server (acts like VPN)"]
-        R1["Forward traffic between peers"]
-    end
-    subgraph Wrapper["Matchmaking / API Wrapper"]
-        W1["Friend Finder / Session Manager"]
-    end
-    A1 -- "Connect via relay" --> R1
-    B1 -- "Connect via relay" --> R1
-    R1 -- "Forward packets" --> A1
-    R1 -- "Forward packets" --> B1
-    A2 -- "send input/state" --> A1
-    B2 -- "send input/state" --> B1
-    A1 -- "receive remote state" --> A2
-    B1 -- "receive remote state" --> B2
-    W1 -- "Provides peer addresses / relay info" --> A1
-    W1 -- "Provides peer addresses / relay info" --> B1
-
-    classDef godot fill:#8b5cf6,stroke:#6d28d9,color:#fff
-    classDef logic fill:#3b82f6,stroke:#1d4ed8,color:#fff
-    classDef relay fill:#f87171,stroke:#dc2626,color:#fff
-    classDef match fill:#10b981,stroke:#047857,color:#fff
-
-    class A1,B1 godot
-    class A2,B2 logic
-    class R1 relay
-    class W1 match
-</div>
+<div class="paper-diagram" style="--w:760px">{{< diagram id="flow-relay" alt="Two Godot peers exchange packets through a relay server; a matchmaking API gives each peer the address and relay info" >}}</div>
 <figcaption>Peers exchange game state through a relay after matchmaking.</figcaption>
 </figure>
 {{< /rawhtml >}}
@@ -114,29 +55,7 @@ One approach keeps everything inside the Godot ecosystem. A Python HTTP API acts
 
 {{< rawhtml >}}
 <figure class="article-figure">
-<div class="mermaid">
-flowchart LR
-    Peer["Godot Peer (Client)"]
-    API["Python Server (HTTP API)"]
-    Manager["Godot Instance Manager"]
-    GS["Godot Server Instance"]
-
-    Peer -->|"HTTP Request: Get Port"| API
-    API --> Manager
-    Manager -->|"Launches Instance"| GS
-    API -->|"Returns Port"| Peer
-    Peer -->|"Game Connection"| GS
-
-    classDef client fill:#3b82f6,stroke:#1d4ed8,color:#fff
-    classDef server fill:#f87171,stroke:#dc2626,color:#fff
-    classDef infra fill:#10b981,stroke:#047857,color:#fff
-    classDef api fill:#facc15,stroke:#ca8a04,color:#000
-
-    class Peer client
-    class GS server
-    class Manager infra
-    class API api
-</div>
+<div class="paper-diagram" style="--w:760px">{{< diagram id="flow-match" alt="A Godot client asks a Python HTTP API for a port; the API has an instance manager launch a Godot server, and the client connects to it" >}}</div>
 <figcaption>A Python API starts a headless Godot server and returns its port to the client.</figcaption>
 </figure>
 {{< /rawhtml >}}
@@ -288,7 +207,7 @@ A <em>tick</em> is one pass through the server’s main loop. NodeStrike runs 20
 {{< /rawhtml >}}
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-01" style="max-width:811px">{{< diagram id="fig-01" alt="Timeline of server ticks: healthy, busy and overloaded cases" >}}</figure>
+<figure class="paper-diagram" id="fig-01" style="--w:811px">{{< diagram id="fig-01" alt="Timeline of server ticks: healthy, busy and overloaded cases" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 1. Schematic of a server tick (illustrative timings, not measured data). Each tick the server receives client positions, updates its player table, and sends a snapshot; at 20 Hz it has 50 ms for all of it. If the work per tick grows with the number of clients and passes 50 ms (panel C), the tick is not done when the next one is due, so the next tick starts late, as soon as the previous one ends, and the ticks run back to back (see <a href="#sec-arch">Section VI</a> and the tick schedule in <a href="#fig-22">Fig. 22</a>). Fewer snapshots are sent each second, so clients receive fewer updates and see worse ping. In the runs both servers held 20 Hz, so this case did not occur.*
@@ -304,7 +223,7 @@ The goal of this study is to compare the C++ UDP server and the Godot ENet serve
 The goals form a tree (<a href="#fig-02">Fig. 2</a>). Goal 1.1 is the pilot: the progressive ladder (1 to 300 clients) was run first, and the hold targets (180, 260, 270 and 300 clients) were chosen from it, at the counts where the servers were doing noticeably more work, where the gaps rose sharply and where latency changed most. Goal 1.2 is the measurement: 8 ladder runs per server and 8 hold runs per server and target. Each run gives one value per measure, so every test compares 8 values against 8 at a significance level of α = 0.05, two-sided (<a href="#sec-tests">Section X</a>). For the ladder, “low” and “high” load are 10–150 and 200–299 clients; this split was chosen from the ladder data after the runs, not planned beforehand (<a href="#sec-tests">Section X</a>).
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-02" style="max-width:471px">{{< diagram id="fig-02" alt="Goal tree: Goal 1 split into the pilot ladder and the measured runs, which test hypotheses H1 to H3" >}}</figure>
+<figure class="paper-diagram" id="fig-02" style="--w:471px">{{< diagram id="fig-02" alt="Goal tree: Goal 1 split into the pilot ladder and the measured runs, which test hypotheses H1 to H3" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 2. Goal tree. The pilot ladder (Goal 1.1) chose the hold targets; the measured runs (Goal 1.2) test one null hypothesis for each primary measure.*
@@ -330,7 +249,7 @@ The goals form a tree (<a href="#fig-02">Fig. 2</a>). Goal 1.1 is the pilot: th
 The benchmark consists of three software components and one instrument layer. The first component is the shared Godot client, which implements both an ENet transport path using the built-in `ENetMultiplayerPeer` class and a raw UDP transport path using the `PacketPeerUDP` class. The client sends its NodeStrike player state upstream and applies the game state that the server relays back downstream. The second component is the Godot ENet headless dedicated server, which is the same Godot project started in the server role without a window, running NodeStrike server logic and managing connections through ENet. The third component is the custom C++ UDP dedicated server, which binds a UDP socket on a configurable port, maintains a client registry indexed by IP and port, and relays the latest state of every player to all registered clients on a fixed tick interval (<a href="#fig-03">Fig. 3</a>). The bots move themselves; neither server moves players, both collect the positions the clients send and relay them.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-03" style="max-width:485px">{{< diagram id="fig-03" alt="The C++ UDP server and the ENet headless server, each serving Godot clients" >}}</figure>
+<figure class="paper-diagram" id="fig-03" style="--w:485px">{{< diagram id="fig-03" alt="The C++ UDP server and the ENet headless server, each serving Godot clients" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 3. The two backends under test and the shared Godot client. The same client script talks to the C++ server over raw UDP and to the Godot ENet server through ENet.*
@@ -367,7 +286,7 @@ The Godot side is one Godot 4.7 project, NodeStrike, with one script, `main.gd` 
 A client spawns a bot, picks a goal tile, moves one tile per tick from its own 20 Hz timer and sends its position every tick, as an 18-byte STATE datagram over UDP or as a remote procedure call over ENet. In ENet server mode the same script creates an ENet multiplayer peer (up to 2,048 clients), runs a 20 Hz timer, drops clients that have been silent for more than 5 s and, every tick, sends one snapshot to every peer by remote procedure call. Headless benchmark clients draw nothing; they print ping, packets sent and received, and snapshot gaps. Two smaller scripts, `enet_server.gd` and `enet_client.gd`, form a simpler ENet pair that the benchmark does not use.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-04" style="max-width:515px">{{< diagram id="fig-04" alt="One Godot script, main.gd, started as a UDP client, an ENet client or an ENet server" >}}</figure>
+<figure class="paper-diagram" id="fig-04" style="--w:515px">{{< diagram id="fig-04" alt="One Godot script, main.gd, started as a UDP client, an ENet client or an ENet server" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 4. The Godot project. One script is started in different modes. A UDP client talks to the separate C++ server; an ENet client talks to the same project started as an ENet server.*
@@ -377,19 +296,19 @@ A client spawns a bot, picks a goal tile, moves one tile per tick from its own 2
 NodeStrike is a small grid game intended to produce a consistent and easy-to-scale network workload (<a href="#fig-05">Fig. 5</a>). Players spawn on a 20×20 grid map. Each client is a bot that picks a goal tile and moves toward it one tile per 20 Hz tick; on reaching the goal it picks a new one. The game requires only two pieces of synchronized state per tick: the position of every player and the goal tile of every player. The bot’s only output is its own position and goal. This minimizes the complexity of the network behavior and simplifies the game so that it is easier to measure performance between backends rather than the game logic. <a href="#fig-06">Fig. 6</a> shows how the server’s table of players reaches each client, and <a href="#fig-07">Fig. 7</a> how one snapshot is packed.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-05" style="max-width:900px">{{< diagram id="fig-05" alt="Two screenshots of the NodeStrike client on its 20 by 20 grid: when joining and while running" >}}</figure>
+<figure class="paper-diagram" id="fig-05" style="--w:900px">{{< diagram id="fig-05" alt="Two screenshots of the NodeStrike client on its 20 by 20 grid: when joining and while running" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 5. The NodeStrike client (redrawn from a client started in a window; headless benchmark clients draw nothing). The board is the 20×20 grid. (a) When it joins, the only player in view is the client’s own, with its goal. (b) While running, each tick every bot moves one tile toward its goal; the server’s snapshot tells each client where every other player is, and the client only draws it. Each player’s pale hollow square is that player’s goal.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-06" style="max-width:900px">{{< diagram id="fig-06" alt="Server player table and client view side by side, linked by snapshots and position updates" >}}</figure>
+<figure class="paper-diagram" id="fig-06" style="--w:900px">{{< diagram id="fig-06" alt="Server player table and client view side by side, linked by snapshots and position updates" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 6. Server and client side by side (redrawn). The server keeps every player in a table (a Godot Dictionary, id → position and goal). Every tick it packs the table into bytes and sends it. Each client unpacks the bytes into its own table of the same name and draws it, so the two screens show the same players and follow each other, about one network trip apart. The client’s only extra is the white outline on its own square. Going the other way, each client sends only its own row.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-07" style="max-width:902px">{{< diagram id="fig-07" alt="Byte layout of one ENet snapshot: 16-byte header and a 12-byte block per player" >}}</figure>
+<figure class="paper-diagram" id="fig-07" style="--w:902px">{{< diagram id="fig-07" alt="Byte layout of one ENet snapshot: 16-byte header and a 12-byte block per player" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 7. How one snapshot is packed (ENet backend, default binary format). The server writes the header and then one 12-byte block per player into one byte array with `encode_u32`/`encode_u16` and sends it as a remote procedure call. The client reads the same positions back with `decode_u32`/`decode_u16`. Header byte 6 (H) is a display flag: it is 1 while the `H` key overlay is switched on at a windowed server, so that every client draws the same overlay, and 0 otherwise; it is always 0 in the benchmark, which runs headless. Byte 7 (ver) is the snapshot format version, which a client checks before reading. The alternative `--enet-snapshot=variant` sends the same rows as a list of dictionaries, with the keys `id, x, y, gx, gy` sent as text each time.*
@@ -401,7 +320,7 @@ NodeStrike is a small grid game intended to produce a consistent and easy-to-sca
 The custom C++ UDP service uses a format that defines how each packet is parsed and delivered. Each packet begins with a one-byte message type and a one-byte protocol version, followed by a payload that depends on the type of data being sent (<a href="#table-vi">Table VI</a> and <a href="#fig-08">Fig. 8</a>). JOIN is sent by a client requesting to join, and the server answers with an ACK that carries the player id. STATE is sent by a connected client every tick with its position, a timestamp, a sequence number, and its goal tile. TICK is the snapshot that the server broadcasts to every client: a 16-byte header followed by 12 bytes (id, position and goal) for each player, split into datagrams of at most 1,200 bytes. No separate INPUT, HEARTBEAT, or DISCONNECT message is used: the STATE message sent every tick already tells the server that the client is alive, and a client that goes silent is evicted by timeout. In contrast to this custom approach, the ENet transport path utilizes Godot’s native packet serialization, and its snapshot is a byte array of the same size. While this methodology diverges from the custom C++ implementation, it maintains a degree of functional equivalence sufficient for the comparative requirements of the benchmark.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-08" style="max-width:484px">{{< diagram id="fig-08" alt="Byte layouts and hex examples of the JOIN, ACK and STATE messages" >}}</figure>
+<figure class="paper-diagram" id="fig-08" style="--w:484px">{{< diagram id="fig-08" alt="Byte layouts and hex examples of the JOIN, ACK and STATE messages" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 8. Messages sent upstream (JOIN, STATE) and the acknowledgement (ACK) of the C++ server protocol. The snapshot (TICK) layout is shown in <a href="#fig-07">Fig. 7</a>. Top: the layout of each message (a box is as wide as its field, one unit per byte). Bottom: an example of each message, with its values and its bytes in hexadecimal. Every message starts with t, a one-byte message type (for example STATE or JOIN), and v, a one-byte protocol version. JOIN asks to join; ACK answers with the new player id; STATE carries the player’s tile position (x, y), the time it was sent (timestamp), a count of STATE messages sent so far (number) and its goal tile (gx, gy).*
@@ -411,7 +330,7 @@ The custom C++ UDP service uses a format that defines how each packet is parsed 
 To address the challenge of silent disconnections, the server records a high-resolution timestamp for each client every time it receives a message from it. A client sends its state every tick (20 times per second), so this also serves as the heartbeat. Once per tick, the server compares the current system time against the last-seen timestamp of every registered client, evicting any client whose silence exceeds a predefined threshold. This timeout is set to five seconds to maintain functional equivalence with the ENet server, ensuring that connection management remains comparable across both backends (<a href="#fig-09">Fig. 9</a>).
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-09" style="max-width:935px">{{< diagram id="fig-09" alt="Timeline of a client going silent and being removed after 5 seconds" >}}</figure>
+<figure class="paper-diagram" id="fig-09" style="--w:935px">{{< diagram id="fig-09" alt="Timeline of a client going silent and being removed after 5 seconds" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 9. How a client is dropped (schematic, not to scale). Every STATE message a client sends resets the server’s “last seen” time for it, so the STATEs sent every tick act as a heartbeat. Once per tick the server checks the time since last seen; after more than 5 s of silence the client is removed from the player table and gets no more snapshots. Both servers use the same rule. A client that only falls behind but still sends STATE is never dropped; it shows up as late snapshots and gaps instead. Clients dropped counts the clients removed this way during a run (not the clean shutdown at the end): 0 for both servers, in every ladder and every 20-minute hold.*
@@ -428,7 +347,7 @@ The C++ server is one file, `server/main.cpp` (about 590 lines) of C++17, using 
 {{< /rawhtml >}}
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-10" style="max-width:499px">{{< diagram id="fig-10" alt="Clients, Linux kernel receive and send buffers, and the C++ server loop" >}}</figure>
+<figure class="paper-diagram" id="fig-10" style="--w:499px">{{< diagram id="fig-10" alt="Clients, Linux kernel receive and send buffers, and the C++ server loop" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 10. Data flow between the clients, the kernel socket buffers and the C++ server. The server program has no queue of its own: packets wait in the kernel’s receive and send buffers (shaded cells), which drop or block when full.*
@@ -445,7 +364,7 @@ The biggest difference between the two servers is what runs inside them. The C++
 {{< /rawhtml >}}
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-11" style="max-width:899px">{{< diagram id="fig-11" alt="Sequence diagram of messages between one player and the server, with one lost TICK" >}}</figure>
+<figure class="paper-diagram" id="fig-11" style="--w:899px">{{< diagram id="fig-11" alt="Sequence diagram of messages between one player and the server, with one lost TICK" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 11. Messages between one player and the server (C++ protocol names, <a href="#table-vi">Table VI</a>; the ENet backend sends the same information by remote procedure calls). After JOIN and ACK, the player sends a STATE and the server sends a TICK snapshot every tick, 20 times a second. Ping is the time from the last STATE until the next snapshot arrives; a lost snapshot shows up as a missing number.*
@@ -455,7 +374,7 @@ The biggest difference between the two servers is what runs inside them. The C++
 Both servers run headless on a Google Cloud machine. In a normal Godot client, the engine runs five subsystems: rendering, audio, physics, game logic, and networking. In headless mode, rendering and audio are disabled, but physics, game logic, and networking continue to execute inside the engine process (<a href="#fig-12">Fig. 12</a>). The custom C++ UDP server runs only the networking layer and the minimum logic required to keep the player table and relay it. This difference in engine overhead is precisely what the benchmark is designed to characterize.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-12" style="max-width:455px">{{< diagram id="fig-12" alt="Engine subsystems in a normal Godot client and in a headless server" >}}</figure>
+<figure class="paper-diagram" id="fig-12" style="--w:455px">{{< diagram id="fig-12" alt="Engine subsystems in a normal Godot client and in a headless server" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 12. What the Godot engine runs in a normal client and in headless mode. The C++ server runs only a networking layer and the minimum game logic.*
@@ -465,13 +384,13 @@ Both servers run headless on a Google Cloud machine. In a normal Godot client, t
 Every 50 ms the server does the same five things, in this order (<a href="#fig-13">Fig. 13</a>). If steps 1 to 4 take less than 50 ms, it waits for the next tick. If they take longer, the next tick starts late, as soon as the work is done (<a href="#fig-14">Fig. 14B</a>); only if the server falls more than a whole tick behind does it skip ahead.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-13" style="max-width:503px">{{< diagram id="fig-13" alt="The five steps of a server tick in a loop: receive, drop and update, snapshot, send, wait" >}}</figure>
+<figure class="paper-diagram" id="fig-13" style="--w:503px">{{< diagram id="fig-13" alt="The five steps of a server tick in a loop: receive, drop and update, snapshot, send, wait" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 13. The server tick. Steps 1 to 4 are the work; step 5 is spare time. The more clients there are, the longer steps 3 and 4 take. Neither server moves the players: the bots move themselves, and the server keeps and relays their latest positions.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-14" style="max-width:954px">{{< diagram id="fig-14" alt="Timing of one C++ server tick at 300 clients, and an overloaded tick" >}}</figure>
+<figure class="paper-diagram" id="fig-14" style="--w:954px">{{< diagram id="fig-14" alt="Timing of one C++ server tick at 300 clients, and an overloaded tick" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 14. Work inside one server tick. (A) The five steps of one 20 Hz tick of the C++ server at 300 clients and how full the kernel receive buffer is during the tick. The work takes roughly a quarter of the tick, in line with the measured server CPU; the send step grows fastest with the number of clients, and while it runs no packets are read. (B) An overloaded tick: tick 1 is not done at 50 ms, so tick 2 starts late, as soon as tick 1 ends, and tick 3 is back on time. Only a server that falls more than a whole tick behind skips ahead (<a href="#fig-22">Fig. 22</a>), and then fewer than 20 snapshots leave that second. Timings are illustrative; both servers held 20 Hz at every tested load.*
@@ -486,27 +405,35 @@ Each snapshot lists every player, and every client gets one. So when the number 
 
 *Fig. 15. Data the server must send each second as clients are added (calculated from the packet format; ENet is similar). Tripling the clients from 100 to 300 multiplies the data about nine times.*
 
+**Try it.** The planner below uses the same packet format. Turn the knobs to see what each player and the server would need. It belongs to this page, not to the paper.
+
+{{< tool "netcode" >}}
+
 #### D. How clients end up responding less (and recovering) {#sec-chain}
 
 A client counts as <em>responding</em> if it received at least one new snapshot during the measurement period. While the server keeps up, every client gets a snapshot every tick. Once the work per tick is too much, snapshots arrive late, get skipped, or pile up behind each other, and some clients stop receiving any. <a href="#fig-16">Fig. 16</a> shows the chain of events, <a href="#fig-17">Fig. 17</a> shows what one client sees, and <a href="#fig-18">Fig. 18</a> shows where a snapshot can be lost.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-16" style="max-width:515px">{{< diagram id="fig-16" alt="Chain of events with few clients versus too many clients" >}}</figure>
+<figure class="paper-diagram" id="fig-16" style="--w:515px">{{< diagram id="fig-16" alt="Chain of events with few clients versus too many clients" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 16. Left: a server that keeps up. Right: how adding clients leads to fewer clients responding. The dashed arrows show that removing load reverses it.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-17" style="max-width:884px">{{< diagram id="fig-17" alt="Snapshots received over ten ticks: healthy, struggling and not responding clients" >}}</figure>
+<figure class="paper-diagram" id="fig-17" style="--w:884px">{{< diagram id="fig-17" alt="Snapshots received over ten ticks: healthy, struggling and not responding clients" >}}</figure>
 {{< /rawhtml >}}
 
-*Fig. 17. What one client receives over ten ticks (500 ms, schematic). Each column is one tick, and the dot is the snapshot the server should send in it. Healthy: all ten arrive on time. Struggling: six arrive late (the arrow shows how late) and four never arrive, which the client counts as gaps. Not responding: none arrive, so the client is counted as not responding.*
+*Fig. 17. What one client receives over ten ticks (500 ms, schematic). Each column is one tick, and the square is the snapshot the server should send in it. Healthy: all ten arrive on time. Struggling: six arrive late (the arrow shows how late) and four never arrive, which the client counts as gaps. Not responding: none arrive, so the client is counted as not responding.*
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-18" style="max-width:1012px">{{< diagram id="fig-18" alt="Path of a snapshot from server VM to client VM, with the five places it can be lost" >}}</figure>
+<figure class="paper-diagram" id="fig-18" style="--w:1012px">{{< diagram id="fig-18" alt="Path of a snapshot from server VM to client VM, with the five places it can be lost" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 18. How a snapshot is lost and how it is counted. A snapshot can be lost at five places between the server program and the bot; the bot detects the loss only as a gap in the snapshot sequence numbers, which is the “packet gaps” measure. Dashed boxes: lost snapshots.*
+
+**Try it.** Lose or delay snapshots yourself and watch what one client sees. It belongs to this page, not to the paper.
+
+{{< tool "snapshots" >}}
 
 ### VII. Experimental Method {#sec-data}
 
@@ -533,7 +460,7 @@ We run two kinds of test, because they answer different questions.
 <a href="#fig-19">Fig. 19</a> shows the two tests side by side.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-19" style="max-width:506px">{{< diagram id="fig-19" alt="Schematic of the progressive ladder and the hold test" >}}</figure>
+<figure class="paper-diagram" id="fig-19" style="--w:506px">{{< diagram id="fig-19" alt="Schematic of the progressive ladder and the hold test" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 19. The two kinds of test (schematic). The ladder keeps adding clients and shows where performance breaks. The hold stops at a target and shows whether performance stays steady.*
@@ -550,7 +477,7 @@ We run two kinds of test, because they answer different questions.
 6. When the run ends, all files are downloaded to the local control machine, the VMs are deleted, and analysis scripts merge the repetitions and count the clients dropped in each run.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-20" style="max-width:892px">{{< diagram id="fig-20" alt="Test setup: a local control machine, one server VM and three client VMs in one Google Cloud zone" >}}</figure>
+<figure class="paper-diagram" id="fig-20" style="--w:892px">{{< diagram id="fig-20" alt="Test setup: a local control machine, one server VM and three client VMs in one Google Cloud zone" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 20. Where a test runs. The runner on the local control machine creates one server VM and three client VMs, starts the server, tells each client VM how many bots to run, and downloads the results afterwards. The bots and the server talk to each other over the cloud’s private network (a switch). Each client VM runs about a third of the bots, so the server sees all of them as one crowd.*
@@ -624,7 +551,7 @@ The C++ loop starts a tick as soon as it notices that 50 ms have passed, and th
 <a href="#fig-21">Fig. 21</a> counts the ticks of both servers side by side. Each dot is one tick and the number is the tick count.
 
 {{< rawhtml >}}
-<figure class="paper-diagram" id="fig-21" style="max-width:1017px">{{< diagram id="fig-21" alt="Tick counts over one second for the C++ server with a stopwatch and the ENet server with a timetable" >}}</figure>
+<figure class="paper-diagram" id="fig-21" style="--w:1017px">{{< diagram id="fig-21" alt="Tick counts over one second for the C++ server with a stopwatch and the ENet server with a timetable" >}}</figure>
 {{< /rawhtml >}}
 
 *Fig. 21. Counting ticks, C++ against ENet (schematic, each tick noticed 2 ms late). Every dot is one tick and the number is the tick count. The C++ loop restarts its stopwatch at each tick, so its ticks are 52 ms apart and it has counted only 19 ticks after one second. The Godot timer keeps its 50 ms timetable, so its tick 20 arrives at exactly 1000 ms. After 10 ticks the C++ server is already 20 ms behind, and the gap keeps growing.*
@@ -729,6 +656,10 @@ Both tests combine 8 complete runs per backend. For the ladder, each of the 292 
 
 *Fig. 23. Test 1, progressive ladder (granular batch, both patches applied; server on an e2-standard-2 VM, three n2-standard-4 client VMs, 10 s per client count; the 1-client warm-up state and the last state, 300 clients, are left out: the last state has no later state to time it by, so its counters cover a longer period than 10 s, see <a href="#sec-fixes">Section VIII</a>). Each line is the mean of 8 runs and the band spans the lowest to the highest run. The C++ server is driven by Godot UDP clients and the ENet server by Godot ENet clients. Ping is measured by the Godot client (time from its last send until a snapshot arrives), not a true round trip. Packet gaps are skipped snapshot numbers summed over all clients in a state. Grey dashed lines: 20 snapshots per second and the 18 Hz tick threshold.*
 
+{{< paperchart id="extra:pingdiff" >}}
+
+*Extra chart, not in the PDF. The gap between the two ping lines of Fig. 23, one bar per client count. ENet was lower at the start and at almost every count above 90. Between about 30 and 90 clients the C++ server was lower, by about half a millisecond on average. This describes the ladder means; it was not tested.*
+
 <div id="fig-24" class="paper-anchor"></div>
 
 {{< paperchart id="fig:clientcpu" >}}
@@ -778,6 +709,10 @@ Both tests combine 8 complete runs per backend. For the ladder, each of the 292 
 
 *Fig. 26. Test 2, packet gaps (left) and latency (right) during the 20-minute hold at 180, 260, 270 and 300 clients. Each line is the median of 8 runs and the band spans the 25th to the 75th percentile. Gaps are skipped snapshot numbers summed over all clients in a 10 s window.*
 
+{{< paperchart id="extra:missed" >}}
+
+*Extra chart, not in the PDF. The gaps of Fig. 26 from one player’s side. Each dot is one of the 24,000 snapshots a player should get in a 20-minute hold, and the bright ones never arrived. The number is the median run’s gaps divided by the number of clients. The data does not say when each one was lost, so the places are random.*
+
 {{< rawhtml >}}
 <figure class="paper-table-figure" id="table-xv">
 <figcaption><span class="paper-table-label">Table XV.</span> Hold results at each target, from the 8 runs (C++ server with Godot clients; ENet server with ENet clients).</figcaption>
@@ -791,6 +726,10 @@ Both tests combine 8 complete runs per backend. For the ladder, each of the 292 
 Each run gives one value per measure, so every test compares 8 values from the C++ server against 8 from the ENet server, at a significance level of α = 0.05, two-sided. Ladder ping and gaps are taken over two load ranges, 10–150 and 200–299 clients, and each hold over its whole 20 minutes. The ladder itself is one continuous ramp; the two ranges are only for the analysis and were chosen after the runs, from the ladder data. The first state (1 client) and the last (300 clients, whose timing is wrong, <a href="#sec-fixes">Section VIII</a>) are left out, and 151–199 clients, where ENet’s gaps begin to rise (about 160), is left out so that a clearly low range is compared with a clearly high one. We used the tests suggested for comparing two groups of this kind. Ping is an average, so we used Welch’s <i>t</i> test, which compares two means without assuming the two servers have the same spread. Many runs had 0 gaps, so we used the Mann–Whitney test, which compares the ranks of the two groups (whether one server’s runs tend to have more gaps) rather than their means. Where values are tied, the tie-adjusted normal approximation from Minitab is reported; where the two groups do not overlap at all, the exact <i>p</i> is reported. H3 is stated for clients dropped, but no run dropped any client, so the test compares the number of runs with at least one dropped client, 40 runs per server (8 ladder and 32 hold runs), with Fisher’s exact test. <a href="#table-xvi">Table XVI</a> gives every result and <a href="#fig-27">Fig. 27</a> shows the per-run values behind them.
 
 <em>H1, latency.</em> We can reject H<sub>0</sub> at every load (<i>p</i> ≤ 0.002), but ENet’s ping was lower by 0.5–2.2 ms, so the results suggest that the direction in H1 (C++ lower) is not correct. The 95% confidence intervals for the difference (C++ minus ENet) are 0.25–0.81 ms (ladder 10–150), 1.41–1.99 ms (ladder 200–299) and 0.38–1.27, 1.45–2.23, 1.90–2.46 and 1.82–2.66 ms (holds at 180, 260, 270 and 300); none includes zero. The difference is real but small, and the graphs suggest that it grows with the number of clients, although no test checks that growth.
+
+{{< paperchart id="extra:intervals" >}}
+
+*Extra chart, not in the PDF. The same six confidence intervals, drawn to scale. The square is the difference between the two means.*
 
 <em>H2, packet gaps.</em> Without a correction we can reject H<sub>0</sub> at every load (<i>p</i> ≤ 0.037). After the Bonferroni correction below, the result stays significant at 180 clients and above (ladder 200–299 and every hold) but not at 10–150 clients, so the evidence at low load is weak. The difference is small below 150 clients (0.6 against 6.5 gaps per run) and in the thousands above it, so the results suggest that H2 (ENet has more gaps) may be correct; as for H1, the growth with client count is shown by the graphs, not tested.
 
@@ -810,7 +749,7 @@ Each run gives one value per measure, so every test compares 8 values from the C
 
 {{< paperchart id="fig:runs" >}}
 
-*Fig. 27. The per-run values behind <a href="#table-xvi">Table XVI</a>. (a) Mean ping of each run: ENet’s runs sit 0.5–2.2 ms below the C++ runs at every load. (b) Total snapshot gaps of each run, plotted as gaps + 1 on a log scale so that runs with 0 gaps (most C++ runs) appear at 1. H3 is not plotted: no run of either server dropped a client.*
+*Fig. 27. The per-run values behind <a href="#table-xvi">Table XVI</a>. (a) Mean ping of each run: ENet’s runs sit 0.5–2.2 ms below the C++ runs at every load. (b) Total snapshot gaps of each run, plotted as gaps + 1 on a log scale so that runs with 0 gaps (most C++ runs) can be shown. H3 is not plotted: no run of either server dropped a client.*
 
 ### XI. Discussion {#sec-discussion}
 
@@ -829,6 +768,10 @@ Why ENet’s ping was lower is the most surprising result. Because each client�
 #### C. Trade-off for a Godot developer
 
 Aukstakalnis <a href="#ref-1">[1]</a> describes the trade-off a Godot developer faces: the built-in high-level networking is easy to use, while low-level networking is more flexible but takes much more time and knowledge to set up. Our results put numbers on both sides. The ENet server came for free with the game: Godot already handles joining, timeouts, splitting large messages and the tick timer. For the C++ server we had to write all of that ourselves in about 590 lines, including joining, dropping silent clients, splitting large snapshots and the tick schedule, and our first version had a timing bug that made it tick at about 19 Hz instead of 20 (<a href="#sec-fixes">Section VIII</a>). For that effort the custom server kept almost every snapshot at every load, while ENet gave slightly lower ping and lost a median of 0.16% of its snapshots at 300 clients (0.21% in the worst run). Considering the effort each one takes, we believe Godot’s ENet server is still a good choice for most games. ENet is enough when a few milliseconds of ping matter more than an occasional lost snapshot and the client count stays below about 160; even at 300 clients ENet lost a median of only 0.16% of its snapshots. A custom server pays off when every snapshot matters at high client counts, at the cost of building and maintaining what ENet gives for free.
+
+{{< paperchart id="extra:tradeoff" >}}
+
+*Extra chart, not in the PDF. Both sides of the trade at once, for the four holds. Lower and further left is better. ENet stays to the left (lower ping) but climbs with every target, while the C++ server stays on the floor (almost no missed snapshots) and moves to the right.*
 
 #### D. Limitations {#sec-limits}
 

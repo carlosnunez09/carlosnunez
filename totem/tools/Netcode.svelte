@@ -98,7 +98,7 @@
                     {/each}
                 </tbody>
             </table>
-            <div class="gaps">
+            <div class="gaps" style:--tt-pink="var(--tt-enet)">
                 <Sparkline samples={gapCurve} plot="bars" min={0} max={150} om={{ latest: false }} aria-label="ENet snapshot gaps from 1 to 299 clients" />
                 <p class="muted">ENET GAPS AS CLIENTS JOIN.<br />C++ STAYS NEAR ZERO.</p>
             </div>
