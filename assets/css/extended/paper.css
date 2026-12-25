@@ -22,7 +22,7 @@ body.dark .paper-diagram img { filter: invert(0.88) hue-rotate(180deg); }
 /* Figure captions: the italic paragraph right after a diagram. */
 .post-content .paper-diagram + p {
   margin-top: 6px;
-  font-size: 0.9em;
+  font-size: var(--fs-note);
   line-height: 1.6;
   color: var(--secondary);
 }
@@ -34,13 +34,14 @@ body.dark .paper-diagram img { filter: invert(0.88) hue-rotate(180deg); }
 .editorial-post .post-content figure.paper-table-figure > figcaption {
   margin: 0 0 8px;
   font-family: inherit;
-  font-size: 0.9em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   font-weight: 400;
   line-height: 1.6;
   color: var(--secondary);
   text-align: left;
 }
-.post-content .paper-table-label { font-weight: 600; color: var(--primary); }
+.post-content .paper-table-label { color: var(--primary); text-shadow: var(--pixel-bold); }
 .post-content .paper-table {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -50,7 +51,6 @@ body.dark .paper-diagram img { filter: invert(0.88) hue-rotate(180deg); }
   display: table;
   width: 100%;
   margin: 0;
-  font-size: 0.85em;
   border-collapse: collapse;
 }
 .post-content .paper-table th,
@@ -64,7 +64,8 @@ body.dark .paper-diagram img { filter: invert(0.88) hue-rotate(180deg); }
 .post-content .paper-table tbody + tbody tr:first-child td { border-top: 2px solid var(--border); }
 .post-content .paper-table-note {
   margin: 8px 0 0;
-  font-size: 0.8em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   line-height: 1.6;
   color: var(--secondary);
 }
@@ -78,7 +79,6 @@ body.dark .paper-diagram img { filter: invert(0.88) hue-rotate(180deg); }
   position: relative;
   padding-left: 3em;
   margin-bottom: 8px;
-  font-size: 0.9em;
   overflow-wrap: anywhere;
 }
 .post-content .paper-ref-num { position: absolute; left: 0; }
@@ -87,7 +87,6 @@ body.dark .paper-diagram img { filter: invert(0.88) hue-rotate(180deg); }
 body.dark .paper-diagram-photo img {
   filter: none;
   background: #f2f2f2;
-  border-radius: 6px;
   padding: 8px;
 }
 
@@ -98,8 +97,7 @@ body.dark .paper-diagram-photo img {
 .post-content .paperchart { width: 100%; margin: 28px 0 8px; padding: 0; }
 .post-content .paperchart-heading {
   margin: 0 0 4px;
-  font-size: 0.9em;
-  font-weight: 700;
+  text-shadow: var(--pixel-bold);
   line-height: 1.5;
   text-align: center;
   color: var(--primary);
@@ -110,14 +108,12 @@ body.dark .paper-diagram-photo img {
 .post-content .paperchart-fallback {
   margin: 0;
   padding: 12px 14px;
-  font-size: 0.9em;
   color: var(--secondary);
   border: 1px dashed var(--border);
-  border-radius: 6px;
 }
 .paperchart [hidden] { display: none !important; }
 /* The caption paragraph that follows each chart. */
-.post-content .paperchart + p { margin-top: 6px; font-size: 0.9em; line-height: 1.6; color: var(--secondary); }
+.post-content .paperchart + p { margin-top: 6px; font-size: var(--fs-note); line-height: 1.7; color: var(--secondary); }
 .post-content .paperchart + p em { font-style: normal; }
 /* Narrow screens: multi-panel figures are stacked in one column and heights are set in paperchart.js. */
 @media (prefers-reduced-motion: reduce) {
@@ -142,7 +138,7 @@ body.dark .paper-diagram-photo img {
 .post-content .paper-anchor + .highlight pre.chroma .c1,
 .post-content .paper-anchor + .highlight pre.chroma .cm { font-style: italic; }
 body.dark .post-content .paper-anchor + .highlight pre.chroma { color: var(--primary); background: transparent; border-color: var(--secondary); }
-.post-content .paper-anchor + .highlight + p { margin-top: 6px; font-size: 0.9em; line-height: 1.6; color: var(--secondary); }
+.post-content .paper-anchor + .highlight + p { margin-top: 6px; font-size: var(--fs-note); line-height: 1.7; color: var(--secondary); }
 .post-content .paper-anchor + .highlight + p em { font-style: normal; }
 .post-content .paper-anchor + .highlight,
 .post-content .paper-anchor + .highlight pre.chroma code { background: transparent !important; color: inherit !important; padding: 0; }

@@ -1,6 +1,7 @@
 # Hugo build output (Cloudflare Pages builds it from source)
 public/
 resources/
+static/totem/
 .hugo_build.lock
 
 # Local tools, caches and builds

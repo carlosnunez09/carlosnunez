@@ -20,7 +20,7 @@ This is a personal portfolio/blog website built with Hugo static site generator,
 
 ### Local Development
 ```bash
-npm install          # asciify-engine + local patch, required for the ASCII backgrounds
+npm install          # ASCII background engine + local patch, and builds the Totem tools
 make dev             # macOS/Linux; Windows: powershell -ExecutionPolicy Bypass -File scripts/hugo.ps1 dev
 make build           # production build into .tools/build
 ```
@@ -77,13 +77,30 @@ Repeated Material Handler summer roles are grouped, and skills are organized int
 Page-specific styles live in `assets/css/extended/about.css`. Keep the content visible without JavaScript,
 use the site's neutral palette, and hide blog metadata and breadcrumbs on this page.
 
+### Look and type (whole site)
+Neutral, monochrome, square corners, 1px lines. Signal colours (blue, green, red, pink) appear only inside instruments:
+the Totem tools and the NodeStrike simulator.
+- **Fonts**: Departure Mono is the site-wide text face, JetBrains Mono is for code only. Both are self-hosted in `static/fonts/`; `@font-face` rules and the `--font-*` variables live in `assets/css/extended/fonts.css`. No Google Fonts or CDN fonts. The paper's Times-like figures are left alone.
+- **Sizes**: Departure Mono is drawn on an 11-unit grid and only looks sharp at sizes that land on whole screen pixels. Use the variables in `fonts.css` (`--fs-label` with `--ls-label`, `--fs-note`, `--fs-text`, `--fs-h2`, `--fs-h1`), never a new number. They already adapt to 150% scaling and phones.
+- **Emphasis**: the font has one weight, and faked bold smears it. Use `text-shadow: var(--pixel-bold)`; `font-synthesis-weight` is off.
+- **Colours**: `assets/css/extended/custom.css` (page #fff / #161616). Charts in `paperchart.js` and `graphs.js` use #161616 as the dark background.
+- **Buttons**: `.pixel-button`, also used by the contact form and the 404 page (`layouts/404.html`).
+
 ### Reading Experience (posts)
-Posts read like a docs site (Cloudflare docs / makingsoftware.com as references), monochrome only.
-- **Fonts**: self-hosted variable Inter (UI, body, headings) and JetBrains Mono (code, small labels) in `static/fonts/` (latin and latin-ext woff2 from `@fontsource-variable/*`, ~188 KB total). `@font-face` rules and the `--font-sans` / `--font-mono` variables live in `assets/css/extended/fonts.css`; the main Inter file is preloaded from `layouts/partials/extend_head.html`. Use the variables instead of hard-coded stacks (the ASCII ocean, Plotly charts and the paper's Times-like figures are intentionally left alone). No Google Fonts or CDN fonts.
-- **Colours**: refined neutral light/dark palettes in `assets/css/extended/custom.css` (page #fff / #161616, surface #f6f6f7 / #1f1f1f, secondary #5f6368 / #a3a3a3). Charts in `paperchart.js` and `graphs.js` use #161616 as the dark background.
-- **Type and layout**: `assets/css/extended/editorial.css`. Body 17px/1.7 (16.5px on phones), text blocks limited to `--measure` (42rem), wide blocks (figures, tables, charts, code, iframes, callouts) use the full content column (940px). Single posts use a grid `[toc 248px] [content 940px]` with a 56px gap from 1100px up; below that it is one column. The header nav and article share the same max width on posts and the post list. The header is not sticky, so the sidebar sticks at `--sticky-top` (24px).
-- **Table of contents**: `layouts/partials/toc.html` renders `<aside class="post-toc">` with a `<details>` (open without JS; collapsed card under 1100px, always-open sticky sidebar above). Styles are in `assets/css/extended/toc.css`; `assets/js/toc.js` (loaded from `extend_footer.html` only on pages with a TOC) adds scroll-spy (`aria-current="true"`), keeps the active link visible inside the sidebar, opens only the active branch (children also open on keyboard focus) and draws a 2px reading-progress bar.
-- **Code**: dark blocks in dark mode (an-old-hope), light surface with GitHub-like tokens in light mode (overrides at the end of `editorial.css`).
+- **Layout**: `assets/css/extended/editorial.css`. Articles use the header's width (`--nav-width`, 1308px) with a sticky table of contents on the left from 1100px up; other pages use `--main-width` (1040px). Text fills the column. The header is not sticky.
+- **Table of contents**: `layouts/partials/toc.html` renders `<aside class="post-toc">` with a `<details>` (open without JS, collapsed card under 1100px, sticky sidebar above). Styles are in `assets/css/extended/toc.css`; `assets/js/toc.js` adds scroll-spy and opens only the active branch. The reading-progress bar is hidden on purpose.
+- **Code**: dark blocks in dark mode (an-old-hope), light surface with GitHub-like tokens in light mode (overrides in `editorial.css`).
+
+### Totem tools (`/tools/`)
+Instruments built with TOTEMui (`@totemui/svelte`, MIT, https://totem.iltim.as/). Svelte is used only here.
+- **Source** is in `totem/`: `tools/` (our own tools), `catalog/` (the page of all components and the post shortcode), `examples/` (TOTEMui's own demos, MIT, see `examples/LICENSE`; edits are marked "Site change"), `lib/` (shared shell, clock and preferences).
+- **Build**: `scripts/build-totem.mjs` compiles it to `static/totem/` (ignored by git). It runs in `postinstall`, so Cloudflare needs no extra step. Run `npm run totem` after an edit, or `npm run totem:watch` while working.
+- **Loading**: `layouts/partials/totem.html` prints a `<div class="tt" data-tt="name">`; `totem/totem.js` mounts it in its own shadow root when it nears the screen. The script loads only on pages that need it (`layouts/partials/extend_footer.html`).
+- **Colours** come from the `--tt-*` variables in `assets/css/extended/totem.css`. The artwork has its colours baked in, so change `palette` in the build script together with them. Light mode flips the dark design with one filter on `.tt`. TOTEMui's mint is replaced by a plain green, because mint accents were rejected.
+- **Pages**: `content/tools/_index.md` lists the tools (order, text, reserved height), `components.md` is the catalog, `examples.md` lists the examples.
+- **In a post**: `{{< tool "netcode" >}}` for a whole tool, `{{< totem ui="Fader" label="GAIN" value=70 om="label value scale" >}}` for one component. Every card on `/tools/components/` copies its shortcode.
+- **Add a tool**: a component in `totem/tools/`, a line in the `tools` map in `totem/totem.js`, and an entry in `content/tools/_index.md`.
+- `site.Data` cannot be used in templates: `data/nodestrike/` holds an .xlsx file that Hugo cannot parse. That is why the lists live in front matter.
 
 ### ASCII Background Animation (Home Page)
 The homepage features an animated ASCII art background:
@@ -119,7 +136,7 @@ Theme layouts come from `themes/hugo-PaperMod/layouts/`. Always create overrides
 
 - **Profile Mode**: Enabled on homepage with profile picture and navigation buttons
 - **Google Analytics**: Configured with ID G-G5LG8WWJXN
-- **Menu Items**: Categories, Tags, Search (configured in hugo.yml)
+- **Menu Items**: Posts, Tools, Search (configured in hugo.yml)
 - **Social Links**: Twitter, StackOverflow, GitHub, Instagram
 - **Code Features**: Syntax highlighting with copy buttons enabled
 

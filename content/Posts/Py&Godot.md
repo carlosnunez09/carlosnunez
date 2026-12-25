@@ -133,7 +133,6 @@ flowchart LR
     color: #fff !important;
     background-color: #444 !important;
     padding: 2px 4px !important;
-    border-radius: 3px !important;
 }
 
 .dark .mermaid .edgeLabel span {
@@ -214,20 +213,18 @@ flowchart LR
     overflow: auto;
     background: white;
     padding: 20px;
-    border-radius: 8px;
     position: relative;
 }
 
 .dark .diagram-modal-content {
-    background: #1a1a1a;
+    background: var(--theme);
 }
 
 .diagram-modal-close {
     position: absolute;
     top: 15px;
     right: 15px;
-    font-size: 35px;
-    font-weight: bold;
+    font-size: 33px;
     color: #999;
     cursor: pointer;
     background: none;
@@ -238,7 +235,6 @@ flowchart LR
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
     transition: background 0.2s;
     z-index: 10000;
 }

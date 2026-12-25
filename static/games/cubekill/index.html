@@ -20,6 +20,7 @@
 
   <link rel="stylesheet" type="text/css" href="style.css">
   <style>
+    @font-face { font-family: "Departure Mono"; src: url(/fonts/departure-mono-latin-400-normal.woff2) format("woff2"); font-display: swap; }
     html, body {
       width: 100%;
       height: 100%;
@@ -34,10 +35,11 @@
       right: 8px;
       max-width: min(360px, 60vw);
       padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, .55);
-      color: #fff;
-      font: 12px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #161616;
+      color: #ece9e6;
+      font: 11px/1.5 "Departure Mono", ui-monospace, monospace;
+      font-synthesis: none;
+      letter-spacing: 1px;
       pointer-events: none;
       user-select: none;
       z-index: 10;
@@ -45,6 +47,11 @@
     }
     .cubekill-playing .demo-hint { opacity: .35; }
     .cubekill-playing .demo-hint .demo-hint__steps { display: none; }
+    /* On a phone the hint is one short strip, so it does not cover the game title. */
+    @media (max-width: 480px) {
+      .demo-hint { left: 8px; max-width: none; }
+      .demo-hint__steps { display: none; }
+    }
   </style>
 </head>
 

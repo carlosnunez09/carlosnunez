@@ -1,0 +1,18 @@
+{{- define "main" }}
+<div class="posts-index tools-index tools-index--wide">
+  <header class="posts-index__header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ "tools/" | relURL }}">Tools</a></nav>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="posts-index__intro">{{ . }}</p>{{ end }}
+  </header>
+  {{- range .Params.examples }}
+  {{- $id := .title | urlize }}
+  <section class="tools-item" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
+    <h2 id="{{ $id }}-title">{{ .title }}</h2>
+    <p>{{ .text }}</p>
+    {{ partial "totem.html" (dict "tool" .tool "label" .title "room" .room "props" (dict "name" .name)) }}
+  </section>
+  {{- end }}
+  <p class="tools-credit">Examples from <a href="https://github.com/iltimasd/totemui">TOTEMui</a> by Iltimas Doha, MIT licensed.</p>
+</div>
+{{- end }}

@@ -32,3 +32,7 @@
   {{- $toc := resources.Get "js/toc.js" | minify | fingerprint -}}
   <script defer src="{{ $toc.RelPermalink }}" integrity="{{ $toc.Data.Integrity }}"></script>
 {{- end -}}
+
+{{- if or (eq .Type "tools") (eq .Kind "404") (.HasShortcode "totem") (.HasShortcode "tool") }}
+  <script type="module" src="{{ "totem/totem.js" | relURL }}"></script>
+{{- end -}}

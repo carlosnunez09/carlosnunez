@@ -1,6 +1,9 @@
 /* Keep PaperMod's layout and neutral palette; refine the profile and controls.
    Light and dark palettes are warm-neutral greys only (no accent hue). Text pairs were checked for WCAG AA. */
 :root {
+    --radius: 0px;
+    --main-width: 1040px;
+    --nav-width: 1308px;
     --theme: #ffffff;
     --entry: #ffffff;
     --primary: #1a1a1a;
@@ -62,13 +65,11 @@ body { isolation: isolate; }
 }
 
 .logo a {
-    font-family: var(--font-mono);
-    font-size: 17px;
-    font-weight: 500;
-    letter-spacing: -0.6px;
+    font-size: var(--fs-text);
+    font-weight: 400;
 }
 
-.logo a img { height: 28px; width: 28px; }
+.logo a img { height: 28px; width: 28px; border-radius: 0; }
 
 .logo-switches { margin-inline-start: 12px; }
 
@@ -78,13 +79,12 @@ button#theme-toggle {
     width: 44px;
     height: 44px;
     border: 1px solid transparent;
-    border-radius: 50%;
     color: var(--secondary);
 }
 
 #menu a {
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--fs-label);
+    letter-spacing: var(--ls-label);
     color: var(--secondary);
     transition: color 160ms ease;
 }
@@ -138,22 +138,24 @@ body:has(.profile) .main {
     margin: 0 auto 24px;
     object-fit: cover;
     transform: none;
-    border: 4px solid var(--theme);
-    box-shadow: 0 0 0 1px var(--ui-border);
+    border: 0;
+    border-radius: 0;
+    /* A circle drawn on a 33 by 33 grid, so its edge steps like the font. */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 33' shape-rendering='crispEdges'%3E%3Cpath d='M13 0H20V1H23V2H25V3H27V4H28V5H29V6H30V8H31V10H32V13H33V20H32V23H31V25H30V27H29V28H28V29H27V30H25V31H23V32H20V33H13V32H10V31H8V30H6V29H5V28H4V27H3V26H3V25H2V24H2V23H1V22H1V21H1V20H0V19H0V18H0V17H0V16H0V15H0V14H0V13H1V12H1V11H1V10H2V9H2V8H3V7H3V6H4V5H5V4H6V3H8V2H10V1H13V0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 .profile .profile_inner h1 {
     padding: 0;
     margin-bottom: 10px;
-    font-size: clamp(30px, 5vw, 38px);
-    font-weight: 650;
-    letter-spacing: -1.2px;
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: 0;
     line-height: 1.2;
 }
 
 .profile-subtitle {
     color: var(--secondary);
-    font-size: 16px;
+    font-size: var(--fs-text);
 }
 
 .profile .social-icons {
@@ -169,7 +171,6 @@ body:has(.profile) .main {
     width: 44px;
     height: 44px;
     margin: 0;
-    border-radius: 10px;
     color: var(--secondary);
     transition: background 160ms ease, color 160ms ease;
 }
@@ -192,10 +193,10 @@ body:has(.profile) .main {
     margin: 0;
     padding: 8px 14px;
     border: 1px solid var(--profile-button-border);
-    border-radius: 8px;
-    background: var(--ui-hover);
-    font-size: 14px;
-    font-weight: 500;
+    border-radius: 0;
+    background: var(--theme);
+    font-size: var(--fs-text);
+    font-weight: 400;
     transition: border-color 160ms ease, background 160ms ease;
 }
 
@@ -208,7 +209,6 @@ body:has(.profile) .main {
     background: transparent;
     border-color: transparent;
     color: var(--secondary);
-    font-size: 13px;
 }
 
 .profile .buttons-contact .button:hover {
@@ -217,7 +217,8 @@ body:has(.profile) .main {
 }
 
 .footer {
-    font-size: 12px;
+    font-size: var(--fs-label);
+    letter-spacing: var(--ls-label);
     line-height: 1.8;
     padding-block: 14px;
 }
@@ -239,9 +240,9 @@ body:has(.profile) .main {
     .nav { justify-content: center; padding-top: 8px; line-height: 48px; }
     .logo { justify-content: center; }
     #menu { justify-content: center; width: 100%; }
-    #menu a { font-size: 12px; }
     body:has(.profile) .main { padding-block: 32px; }
-    .profile img { width: 120px; height: 120px; margin-bottom: 22px; }
+    .profile img { margin-bottom: 22px; }
+    .profile .profile_inner h1 { font-size: 33px; }
     .profile .social-icons { padding: 16px 0 22px; }
     .footer { padding: 12px 16px 4px; }
     .footer span { display: block; }
@@ -249,148 +250,103 @@ body:has(.profile) .main {
 
 @media (prefers-reduced-motion: reduce) {
     .profile a, #theme-toggle, #menu a { transition: none; }
-    .confirmation-icon { animation: none; }
 }
 
-/* Contact Form Styling */
-.contact-form {
-    max-width: 500px;
-    margin: 2rem auto;
+/* ---- Page headings, shared by every page that is not an article ---- */
+.page-header { margin: 32px 0 28px; }
+.page-header h1 {
+    font-size: var(--fs-h1);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.3;
 }
+.page-header h1 svg { display: none; }
+.page-header .post-description { margin-top: 10px; color: var(--secondary); font-size: var(--fs-text); line-height: 1.6; }
 
-.contact-form p {
-    margin-bottom: 1.2rem;
-}
-
-.contact-form label {
-    font-weight: 500;
-    color: var(--primary);
-}
-
-.contact-form input[type="text"],
-.contact-form input[type="email"],
-.contact-form textarea {
+/* ---- Form fields and buttons: 1px frames, square corners, colour changes instead of movement ---- */
+.contact-form, .page-note { max-width: 640px; }
+.contact-form p { margin-bottom: 20px; }
+.contact-form label { color: var(--secondary); font-size: var(--fs-label); letter-spacing: var(--ls-label); }
+.contact-form :is(input[type="text"], input[type="email"], textarea),
+#searchbox input {
     width: 100%;
-    padding: 12px 16px;
-    margin-top: 8px;
-    background: var(--code-bg);
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
+    margin-top: 6px;
+    padding: 11px 14px;
+    border: 1px solid var(--profile-button-border);
+    border-radius: 0;
+    background: var(--theme);
     color: var(--primary);
-    font-size: 1rem;
-    font-family: inherit;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font: inherit;
+    font-size: max(var(--fs-text), 16px); /* below 16px, iOS zooms in on focus */
+    letter-spacing: 0;
 }
-
-.contact-form input[type="text"]:focus,
-.contact-form input[type="email"]:focus,
-.contact-form textarea:focus {
+.contact-form :is(input, textarea):focus,
+#searchbox input:focus {
     outline: none;
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 3px var(--ui-hover);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
 }
+.contact-form :is(input, textarea)::placeholder,
+#searchbox input::placeholder { color: var(--input-placeholder); opacity: 1; }
+.contact-form textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
 
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-    color: var(--input-placeholder);
-    opacity: 1;
-}
-
-.contact-form textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
+.pixel-button,
 .contact-form button[type="submit"] {
-    background: var(--tertiary);
-    color: var(--primary);
-    border: none;
-    padding: 12px 32px;
-    border-radius: var(--radius);
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.1s ease, background 0.2s ease;
-}
-
-.contact-form button[type="submit"]:hover {
-    background: var(--secondary);
-    color: var(--theme);
-}
-
-.contact-form button[type="submit"]:active {
-    transform: scale(0.96);
-}
-
-/* Confirmation Message Styling - Dark/Light Mode Compatible */
-.confirmation-message {
-    text-align: center;
-    padding: 3rem 2rem;
-    max-width: 500px;
-    margin: 2rem auto;
-    background: var(--code-bg);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-}
-
-.confirmation-icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 1.5rem;
-    background: linear-gradient(135deg, #10b981, #059669);
-    border-radius: 50%;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    color: white;
-    animation: scaleIn 0.5s ease;
-}
-
-@keyframes scaleIn {
-    0% {
-        transform: scale(0);
-        opacity: 0;
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-.confirmation-message h2 {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--profile-button-border);
+    border-radius: 0;
+    background: var(--theme);
     color: var(--primary);
-    margin-bottom: 1rem;
-    font-size: 1.75rem;
+    font: inherit;
+    cursor: pointer;
 }
+.post-single .post-content a.pixel-button { color: var(--primary); text-decoration: none; box-shadow: none; }
+.post-single .post-content a.pixel-button:hover { color: var(--theme); }
+.pixel-button:hover,
+.contact-form button[type="submit"]:hover { border-color: var(--primary); background: var(--primary); color: var(--theme); }
 
-.confirmation-message p {
+/* ---- Search ---- */
+#searchbox input { margin-top: 0; }
+#searchResults { margin: 20px 0 0; border-top: 1px solid var(--border); }
+#searchResults:empty { display: none; }
+#searchResults li { margin: 0; padding: 14px 10px; border-bottom: 1px solid var(--border); border-radius: 0; font-weight: 400; }
+#searchResults li:hover { background: var(--ui-hover); }
+#searchResults li:active, #searchResults .focus { transform: none; }
+#searchResults .focus { border: 0; border-bottom: 1px solid var(--border); background: var(--ui-hover); box-shadow: inset 2px 0 var(--primary); }
+
+/* ---- Archive ---- */
+.archive-year { margin-top: 32px; }
+.archive-year:not(:last-of-type), .archive-month:not(:last-of-type) { border-bottom: 1px solid var(--border); }
+.archive-year-header { font-size: var(--fs-h2); font-weight: 400; }
+.archive-month { padding: 0; }
+.archive-month-header { margin: 18px 0; font-size: var(--fs-text); font-weight: 400; color: var(--secondary); }
+.archive-posts { font-size: var(--fs-text); }
+.archive-entry { margin: 0; padding: 18px 0; }
+.archive-entry + .archive-entry { border-top: 1px solid var(--border); }
+.archive-entry-title { margin: 0 0 6px; font-size: var(--fs-text); line-height: 1.5; }
+.archive-entry:hover .archive-entry-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.archive-count, .archive-meta { font-size: var(--fs-label); letter-spacing: var(--ls-label); font-weight: 400; }
+
+/* ---- Tag and category pills ---- */
+.terms-tags a, .post-tags a { border-radius: 0; font-size: var(--fs-label); letter-spacing: var(--ls-label); }
+
+/* ---- Back to top ---- */
+.top-link {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--ui-border);
+    border-radius: 0;
+    background: var(--theme);
     color: var(--secondary);
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
-    line-height: 1.6;
 }
-
-.confirmation-button {
-    display: inline-block;
-    background: var(--tertiary);
-    border-radius: var(--radius);
-    padding: 8px;
-    transition: transform 0.1s ease;
-}
-
-.confirmation-button:hover {
-    background: var(--border);
-}
-
-.confirmation-button:active {
-    transform: scale(0.96);
-}
+.top-link svg { width: 12px; height: 6px; shape-rendering: crispEdges; }
+.top-link:hover { border-color: var(--primary); color: var(--primary); }
 
 /* Phones: nothing may widen the layout viewport (that zooms the page out). */
 @media (max-width: 700px) {
